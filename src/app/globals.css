@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+ * The Grounded Monograph — Design Tokens
+ * Light default: "Archival Vellum" (warm paper, obsidian ink, UN cobalt, ochre)
+ * Dark toggle:   "Graphite Spec" (matte carbon, bone ink, lifted cobalt, amber)
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --bg: #f6f4ee;
+  --surface: #fcfaf5;
+  --surface-elevated: #ffffff;
+  --surface-muted: #eeebe3;
+  --ink: #141413;
+  --ink-secondary: #4e4c46;
+  --ink-muted: #76726a;
+  --border: #dcd8cd;
+  --border-strong: #c5bfb2;
+  --accent: #1b4965;
+  --accent-soft: #e6eef3;
+  --accent-ink: #ffffff;
+  --cite: #a65e2e;
+  --cite-soft: #f5ebe3;
+  --status-ok: #1e6046;
+  --status-ok-bg: #e4f0ea;
+  --grid-line: rgba(20, 20, 19, 0.045);
+}
+
+.dark {
+  --bg: #0c0d10;
+  --surface: #121418;
+  --surface-elevated: #171a20;
+  --surface-muted: #1b1e25;
+  --ink: #efece6;
+  --ink-secondary: #b4afa6;
+  --ink-muted: #848078;
+  --border: #252830;
+  --border-strong: #363a45;
+  --accent: #68b0d8;
+  --accent-soft: rgba(104, 176, 216, 0.14);
+  --accent-ink: #0c0d10;
+  --cite: #e19f5c;
+  --cite-soft: rgba(225, 159, 92, 0.15);
+  --status-ok: #6cc99c;
+  --status-ok-bg: rgba(108, 201, 156, 0.14);
+  --grid-line: rgba(239, 236, 230, 0.035);
+}
+
+@theme inline {
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-cite: var(--cite);
+  --color-cite-soft: var(--cite-soft);
+  --color-status-ok: var(--status-ok);
+  --color-status-ok-bg: var(--status-ok-bg);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition:
+    background-color 260ms ease,
+    color 260ms ease;
+}
+
+/* Subtle archival paper grain overlay (zero network cost) */
+.paper-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .paper-grain::before {
+  opacity: 0.04;
+}
+
+/* Fine blueprint grid used behind the interactive pipeline canvas */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Editorial selection color */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Refined thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean print stylesheet when someone clicks Print / Save PDF */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
