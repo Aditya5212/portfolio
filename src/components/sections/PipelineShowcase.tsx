@@ -56,7 +56,7 @@ export function PipelineShowcase() {
               aria-selected={isSelected}
               onClick={() => handlePipelineChange(pipeline.id)}
               className={cn(
-                "relative rounded-sm border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                "relative min-h-[36px] rounded-sm border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                 isSelected
                   ? "border-accent bg-accent text-accent-ink"
                   : "border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink"
@@ -158,9 +158,9 @@ export function PipelineShowcase() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className="grid gap-6 bg-surface-elevated p-5 sm:p-7 lg:grid-cols-12"
+            className="grid min-w-0 gap-6 bg-surface-elevated p-5 sm:p-7 lg:grid-cols-12"
           >
-            <div className="space-y-4 lg:col-span-7">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-cite">
                   Stage {activeStage.index} of 0{activePipeline.stages.length}
@@ -197,12 +197,12 @@ export function PipelineShowcase() {
             </div>
 
             {activeStage.artifactSnippet ? (
-              <div className="flex flex-col lg:col-span-5">
+              <div className="flex min-w-0 flex-col lg:col-span-5">
                 <div className="flex items-center justify-between rounded-t-sm border border-b-0 border-border bg-surface-muted px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted">
                   <span>Contract / Sketch</span>
                   <span>Stage {activeStage.index}</span>
                 </div>
-                <pre className="flex-1 overflow-x-auto rounded-b-sm border border-border bg-bg p-4 font-mono text-[11.5px] leading-relaxed text-ink">
+                <pre className="w-full max-w-full flex-1 overflow-x-auto rounded-b-sm border border-border bg-bg p-4 font-mono text-[11.5px] leading-relaxed text-ink">
                   <code>{activeStage.artifactSnippet}</code>
                 </pre>
               </div>

@@ -62,7 +62,7 @@ export function GroundedQASection({ onOpenDossier }: GroundedQASectionProps) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter topics (e.g. RRF, MCP)..."
               aria-label="Filter Q&A topics"
-              className="w-full rounded-sm border border-border bg-bg py-1.5 pl-8 pr-3 font-mono text-[11px] text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+              className="min-h-[38px] w-full rounded-sm border border-border bg-bg py-1.5 pl-8 pr-3 font-mono text-[11px] text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
           </div>
         </div>
@@ -135,7 +135,7 @@ export function GroundedQASection({ onOpenDossier }: GroundedQASectionProps) {
                 <button
                   type="button"
                   onClick={() => onOpenDossier(relatedProject)}
-                  className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-accent transition-opacity hover:opacity-80"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-accent transition-opacity hover:opacity-80"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Inspect {relatedProject.title} Dossier

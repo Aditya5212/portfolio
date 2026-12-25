@@ -19,7 +19,7 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       aria-label={isDark ? "Switch to light vellum theme" : "Switch to dark graphite theme"}
       title={isDark ? "Light vellum" : "Dark graphite"}
       className={cn(
-        "inline-flex h-8 w-8 items-center justify-center rounded-sm border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+        "inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:h-8 md:w-8",
         className
       )}
     >

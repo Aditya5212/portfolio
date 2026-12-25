@@ -76,7 +76,7 @@ export function SelectedWorkSection({
                 setExpandedArchiveId(null);
               }}
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.07em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                "inline-flex min-h-[36px] items-center gap-1.5 rounded-sm border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.07em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                 isActive
                   ? "border-ink bg-ink text-bg"
                   : "border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink"
@@ -160,7 +160,7 @@ export function SelectedWorkSection({
                 <button
                   type="button"
                   onClick={() => onOpenDossier(project)}
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="inline-flex min-h-[36px] items-center gap-2 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-accent transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Open Engineering Dossier

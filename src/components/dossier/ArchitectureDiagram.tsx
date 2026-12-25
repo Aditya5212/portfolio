@@ -104,10 +104,10 @@ export function ArchitectureDiagram({ projectId }: ArchitectureDiagramProps) {
 
   return (
     <figure className="overflow-hidden rounded-sm border border-border bg-bg">
-      <div className="blueprint-grid p-3 sm:p-4">
+      <div className="blueprint-grid overflow-x-auto p-3 sm:p-4">
         <svg
           viewBox="0 0 600 176"
-          className="h-auto w-full"
+          className="h-auto w-full min-w-[480px] sm:min-w-0"
           role="img"
           aria-label={diagram.caption}
         >
@@ -189,8 +189,9 @@ export function ArchitectureDiagram({ projectId }: ArchitectureDiagramProps) {
           ))}
         </svg>
       </div>
-      <figcaption className="border-t border-border bg-surface px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
-        {diagram.caption}
+      <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+        <span>{diagram.caption}</span>
+        <span className="text-cite sm:hidden">Swipe →</span>
       </figcaption>
     </figure>
   );

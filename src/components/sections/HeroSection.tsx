@@ -120,7 +120,7 @@ export function HeroSection() {
             <CopyEmailButton
               email={PROFILE.email}
               label="Copy email"
-              className="border-transparent bg-transparent px-0 py-0 text-[11px] normal-case tracking-normal hover:border-transparent"
+              className="min-h-[34px] border-transparent bg-transparent px-0 py-1.5 text-[11px] normal-case tracking-normal hover:border-transparent"
             />
           </div>
         </motion.div>
@@ -139,7 +139,7 @@ export function HeroSection() {
             className="flex flex-col justify-between bg-surface p-5 transition-colors hover:bg-surface-elevated sm:p-6"
           >
             <div className="flex items-start justify-between gap-2">
-              <p className="font-serif text-[clamp(1.75rem,3vw,2.45rem)] leading-none tracking-[-0.02em] text-ink">
+              <p className="whitespace-nowrap font-serif text-[clamp(1.35rem,3vw,2.45rem)] leading-none tracking-[-0.02em] text-ink">
                 {metric.value}
               </p>
               {metric.citationId ? (

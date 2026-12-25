@@ -9,7 +9,7 @@ export function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24"
+      className="mx-auto max-w-6xl px-5 py-12 sm:px-8 md:py-24"
     >
       <SectionHeader
         index="03"
@@ -28,7 +28,7 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.28, delay: idx * 0.04, ease: "easeOut" }}
-            className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10"
+            className="grid gap-6 py-8 lg:grid-cols-12 lg:gap-10 lg:py-10"
           >
             {/* Left metadata column */}
             <div className="lg:col-span-4">

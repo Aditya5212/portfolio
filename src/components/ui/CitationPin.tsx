@@ -19,6 +19,7 @@ export function CitationPin({ id }: CitationPinProps) {
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const wrapperRef = useRef<HTMLSpanElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const note = CITATIONS[id];
   const open = hovered || pinned;
 
@@ -56,11 +57,12 @@ export function CitationPin({ id }: CitationPinProps) {
       onMouseLeave={() => setHovered(false)}
     >
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setPinned((prev) => !prev)}
         aria-expanded={open}
         aria-label={`Source citation ${id}: ${note.label}`}
-        className="ml-0.5 inline-flex items-center rounded-[2px] bg-cite-soft px-1 py-px font-mono text-[9px] font-medium leading-none text-cite transition-colors hover:bg-cite hover:text-accent-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cite"
+        className="ml-0.5 inline-flex items-center rounded-[2px] bg-cite-soft px-1.5 py-0.5 font-mono text-[9.5px] font-medium leading-none text-cite transition-colors hover:bg-cite hover:text-accent-ink focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-cite sm:px-1 sm:py-px sm:text-[9px]"
       >
         [{id}]
       </button>
@@ -91,10 +93,12 @@ export function CitationPin({ id }: CitationPinProps) {
                     onClick={(e) => {
                       e.stopPropagation();
                       setPinned(false);
+                      setHovered(false);
+                      triggerRef.current?.blur();
                     }}
-                    className="pointer-events-auto inline-flex h-5 w-5 items-center justify-center rounded-sm text-ink-muted hover:bg-surface-muted hover:text-ink sm:hidden"
+                    className="pointer-events-auto -my-2 -mr-2 inline-flex h-9 w-9 items-center justify-center rounded-sm text-ink-muted hover:bg-surface-muted hover:text-ink sm:hidden"
                   >
-                    <X className="h-3 w-3" />
+                    <X className="h-4 w-4" />
                   </button>
                 ) : null}
               </span>
