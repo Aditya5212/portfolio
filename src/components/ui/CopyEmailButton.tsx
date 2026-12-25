@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useToast } from "./ToastProvider";
 
 interface CopyEmailButtonProps {
   email: string;
@@ -16,14 +17,15 @@ export function CopyEmailButton({
   label = "Copy email",
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
+  const { showToast } = useToast();
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
+      showToast(`Copied ${email}`);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback: open mail client if clipboard permission is unavailable.
       window.location.href = `mailto:${email}`;
     }
   };

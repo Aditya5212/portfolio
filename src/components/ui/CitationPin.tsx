@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FileCheck2 } from "lucide-react";
+import { FileCheck2, X } from "lucide-react";
 import { CITATIONS } from "@/data/profile";
 
 interface CitationPinProps {
@@ -11,7 +11,9 @@ interface CitationPinProps {
 
 /**
  * Interactive superscript citation marker backed by the Monograph Evidence Ledger.
- * Mirrors the source-traceability pattern central to EvalLens and IOE workflows.
+ * - Hovering previews the citation on desktop.
+ * - Clicking locks it open until clicked again, Esc is pressed, or user clicks outside.
+ * - Renders as a safe bottom card on narrow mobile viewports so it never clips off-screen.
  */
 export function CitationPin({ id }: CitationPinProps) {
   const [hovered, setHovered] = useState(false);
@@ -71,15 +73,30 @@ export function CitationPin({ id }: CitationPinProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 w-72 -translate-x-1/2 rounded-sm border border-border-strong bg-surface-elevated p-3.5 text-left shadow-lg shadow-ink/5 sm:w-80"
+            className="fixed inset-x-4 bottom-4 z-50 rounded-sm border border-border-strong bg-surface-elevated p-3.5 text-left shadow-xl shadow-ink/10 sm:pointer-events-none sm:inset-x-auto sm:absolute sm:bottom-full sm:left-1/2 sm:mb-2 sm:w-80 sm:-translate-x-1/2 sm:shadow-lg"
           >
             <span className="mb-1.5 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-cite">
                 <FileCheck2 className="h-3 w-3" />
                 Evidence [{note.id}]
               </span>
-              <span className="font-mono text-[10px] text-ink-muted">
-                {note.org}
+              <span className="flex items-center gap-2">
+                <span className="font-mono text-[10px] text-ink-muted">
+                  {note.org}
+                </span>
+                {pinned ? (
+                  <button
+                    type="button"
+                    aria-label="Close citation"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPinned(false);
+                    }}
+                    className="pointer-events-auto inline-flex h-5 w-5 items-center justify-center rounded-sm text-ink-muted hover:bg-surface-muted hover:text-ink sm:hidden"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                ) : null}
               </span>
             </span>
             <span className="block font-sans text-[12px] font-semibold text-ink">

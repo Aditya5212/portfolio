@@ -1,0 +1,197 @@
+"use client";
+
+interface ArchitectureDiagramProps {
+  projectId: string;
+}
+
+interface DiagramNode {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  title: string;
+  sub: string;
+  accent?: boolean;
+}
+
+interface DiagramEdge {
+  from: [number, number];
+  to: [number, number];
+}
+
+const DIAGRAMS: Record<
+  string,
+  { caption: string; nodes: DiagramNode[]; edges: DiagramEdge[] }
+> = {
+  evallens: {
+    caption: "Fig. 01 — EvalLens Modular Retrieval & Verification Topology",
+    nodes: [
+      { x: 14, y: 20, w: 120, h: 48, title: "Next.js + Entra ID", sub: "MSAL / User Scope" },
+      { x: 168, y: 20, w: 124, h: 48, title: "Hybrid Search", sub: "BM25 + pgvector" },
+      { x: 326, y: 20, w: 112, h: 48, title: "RRF Fusion", sub: "Adaptive Context", accent: true },
+      { x: 472, y: 20, w: 114, h: 48, title: "Criterion Agents", sub: "Page-Level Read" },
+      { x: 168, y: 108, w: 124, h: 48, title: "Shared KB Ingest", sub: "PDF.js / Chunks" },
+      { x: 326, y: 108, w: 260, h: 48, title: "Schema-Validated Evidence + PDF Page Ref", sub: "Zod · 95% Evaluator Acceptance", accent: true },
+    ],
+    edges: [
+      { from: [134, 44], to: [168, 44] },
+      { from: [292, 44], to: [326, 44] },
+      { from: [438, 44], to: [472, 44] },
+      { from: [230, 108], to: [230, 68] },
+      { from: [529, 68], to: [529, 108] },
+    ],
+  },
+  "base-agent": {
+    caption: "Fig. 02 — Base-Agent JSON-to-LangGraph Execution Runtime",
+    nodes: [
+      { x: 14, y: 20, w: 126, h: 48, title: "Declarative JSON", sub: "8 Node Types" },
+      { x: 176, y: 20, w: 132, h: 48, title: "Graph Compiler", sub: "LangGraph Build", accent: true },
+      { x: 344, y: 20, w: 120, h: 48, title: "Approval Gate", sub: "Pause / Resume" },
+      { x: 498, y: 20, w: 88, h: 48, title: "Trace Log", sub: "194 Tests" },
+      { x: 176, y: 108, w: 192, h: 48, title: "Sandboxed Tool Runtime", sub: "HTTP · Python · SQL (Encrypted)" },
+      { x: 404, y: 108, w: 182, h: 48, title: "PostgreSQL Checkpoints", sub: "Worker Crash Recovery", accent: true },
+    ],
+    edges: [
+      { from: [140, 44], to: [176, 44] },
+      { from: [308, 44], to: [344, 44] },
+      { from: [464, 44], to: [498, 44] },
+      { from: [242, 68], to: [242, 108] },
+      { from: [368, 132], to: [404, 132] },
+      { from: [495, 108], to: [404, 68] },
+    ],
+  },
+  "deep-research-engine": {
+    caption: "Fig. 03 — Decoupled A2A + MCP Multi-Service Research Engine",
+    nodes: [
+      { x: 14, y: 58, w: 124, h: 52, title: "Thin Client", sub: "Task & State" },
+      { x: 174, y: 58, w: 134, h: 52, title: "A2A Agent Server", sub: "Plan & Synthesize", accent: true },
+      { x: 346, y: 58, w: 112, h: 52, title: "MCP Server", sub: "Tool Contracts" },
+      { x: 488, y: 18, w: 98, h: 46, title: "Local KB", sub: "RAG Corpus" },
+      { x: 488, y: 104, w: 98, h: 46, title: "Async Web", sub: "Live Search", accent: true },
+    ],
+    edges: [
+      { from: [138, 84], to: [174, 84] },
+      { from: [308, 84], to: [346, 84] },
+      { from: [458, 74], to: [488, 41] },
+      { from: [458, 94], to: [488, 127] },
+    ],
+  },
+  docxter: {
+    caption: "Fig. 04 — DocXter Migration: Static RAG → Agentic Retrieval",
+    nodes: [
+      { x: 14, y: 20, w: 138, h: 48, title: "Next.js Product UI", sub: "10,000+ Users" },
+      { x: 192, y: 20, w: 170, h: 48, title: "Agentic RAG Router", sub: "Vercel AI SDK · ADK", accent: true },
+      { x: 402, y: 20, w: 184, h: 48, title: "Page-Level Retrieval", sub: "Active Doc Exploration" },
+      { x: 192, y: 108, w: 170, h: 48, title: "Streaming Progress", sub: "Transparent UX States" },
+      { x: 402, y: 108, w: 184, h: 48, title: "Metrics & Eval Tools", sub: "Quality Instrumentation" },
+    ],
+    edges: [
+      { from: [152, 44], to: [192, 44] },
+      { from: [362, 44], to: [402, 44] },
+      { from: [277, 68], to: [277, 108] },
+      { from: [494, 68], to: [494, 108] },
+    ],
+  },
+};
+
+/**
+ * Clean monochrome/cobalt inline SVG plate diagram for flagship dossiers.
+ * Uses CSS variables so it adapts automatically between Light Vellum & Dark Graphite.
+ */
+export function ArchitectureDiagram({ projectId }: ArchitectureDiagramProps) {
+  const diagram = DIAGRAMS[projectId];
+  if (!diagram) return null;
+
+  return (
+    <figure className="overflow-hidden rounded-sm border border-border bg-bg">
+      <div className="blueprint-grid p-3 sm:p-4">
+        <svg
+          viewBox="0 0 600 176"
+          className="h-auto w-full"
+          role="img"
+          aria-label={diagram.caption}
+        >
+          <defs>
+            <marker
+              id={`arrow-${projectId}`}
+              markerWidth="7"
+              markerHeight="7"
+              refX="6"
+              refY="3.5"
+              orient="auto"
+            >
+              <polygon
+                points="0 0, 7 3.5, 0 7"
+                style={{ fill: "var(--accent)" }}
+              />
+            </marker>
+          </defs>
+
+          {/* Connectors */}
+          {diagram.edges.map((edge, i) => (
+            <line
+              key={i}
+              x1={edge.from[0]}
+              y1={edge.from[1]}
+              x2={edge.to[0]}
+              y2={edge.to[1]}
+              strokeWidth="1.25"
+              markerEnd={`url(#arrow-${projectId})`}
+              style={{ stroke: "var(--border-strong)" }}
+            />
+          ))}
+
+          {/* Nodes */}
+          {diagram.nodes.map((node) => (
+            <g key={node.title}>
+              <rect
+                x={node.x}
+                y={node.y}
+                width={node.w}
+                height={node.h}
+                rx="3"
+                strokeWidth="1"
+                style={{
+                  fill: node.accent
+                    ? "var(--accent-soft)"
+                    : "var(--surface-elevated)",
+                  stroke: node.accent
+                    ? "var(--accent)"
+                    : "var(--border-strong)",
+                }}
+              />
+              <text
+                x={node.x + node.w / 2}
+                y={node.y + node.h / 2 - 4}
+                textAnchor="middle"
+                fontSize="10.5"
+                fontWeight="600"
+                style={{
+                  fill: node.accent ? "var(--accent)" : "var(--ink)",
+                  fontFamily: "var(--font-sans)",
+                }}
+              >
+                {node.title}
+              </text>
+              <text
+                x={node.x + node.w / 2}
+                y={node.y + node.h / 2 + 12}
+                textAnchor="middle"
+                fontSize="8.8"
+                style={{
+                  fill: "var(--ink-muted)",
+                  fontFamily: "var(--font-mono)",
+                }}
+              >
+                {node.sub}
+              </text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <figcaption className="border-t border-border bg-surface px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+        {diagram.caption}
+      </figcaption>
+    </figure>
+  );
+}

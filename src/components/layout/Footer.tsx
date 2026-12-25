@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { DualClock } from "@/components/ui/DualClock";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -43,7 +44,11 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} {PROFILE.name}. Built with Next.js & TypeScript.</span>
-          <span>Press ⌘K anywhere to navigate the index</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <DualClock className="text-ink-secondary" />
+            <span className="hidden sm:inline">·</span>
+            <span>Press ⌘K to navigate</span>
+          </div>
         </div>
       </div>
     </footer>

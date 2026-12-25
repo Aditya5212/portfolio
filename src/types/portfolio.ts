@@ -44,6 +44,8 @@ export interface ProfileConfig {
   linkedinUrl: string;
   githubUrl: string;
   githubSecondaryUrl: string;
+  /** Optional path under /public (e.g. "/resume.pdf") to enable direct Download CV buttons. */
+  resumeUrl?: string;
   availability: string;
   metrics: ProfileMetric[];
   links: ProfileLink[];
@@ -80,6 +82,13 @@ export interface ProjectSpecBlock {
   code: string;
 }
 
+export type WorkFilterTag =
+  | "All"
+  | "RAG / Retrieval"
+  | "Multi-Agent"
+  | "Full-Stack"
+  | "Open Source";
+
 export interface ProjectCaseStudy {
   id: string;
   index: string;
@@ -90,6 +99,7 @@ export interface ProjectCaseStudy {
   status: ProjectStatus;
   featured: boolean;
   domain: string;
+  tags: Exclude<WorkFilterTag, "All">[];
   summary: string;
   problem: string;
   approach: string[];
@@ -109,6 +119,7 @@ export interface SecondaryWorkItem {
   org: string;
   year: string;
   status: ProjectStatus;
+  tags: Exclude<WorkFilterTag, "All">[];
   summary: string;
   stack: string[];
   repoUrl?: string;
@@ -155,4 +166,14 @@ export interface EducationEntry {
   score: string;
   certifications: { title: string; issuer: string; year: string }[];
   languages: string[];
+}
+
+export interface GroundedQAEntry {
+  id: string;
+  question: string;
+  category: string;
+  answer: string;
+  citationIds: number[];
+  relatedProjectId?: string;
+  keywords: string[];
 }

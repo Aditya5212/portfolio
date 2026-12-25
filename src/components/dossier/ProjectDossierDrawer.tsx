@@ -2,22 +2,32 @@
 
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  X,
+} from "lucide-react";
 import type { ProjectCaseStudy } from "@/types/portfolio";
+import { FEATURED_PROJECTS } from "@/data/profile";
 import { StatusPill } from "@/components/ui/StatusPill";
+import { ArchitectureDiagram } from "./ArchitectureDiagram";
 
 interface ProjectDossierDrawerProps {
   project: ProjectCaseStudy | null;
   onClose: () => void;
+  onSelectProject: (project: ProjectCaseStudy) => void;
 }
 
 /**
- * Slide-over engineering monograph drawer displaying full context,
- * architectural trade-offs, outcomes, and a sample contract spec.
+ * Slide-over engineering monograph drawer displaying system diagram,
+ * architectural trade-offs, outcomes, spec contract, and Prev/Next traversal.
  */
 export function ProjectDossierDrawer({
   project,
   onClose,
+  onSelectProject,
 }: ProjectDossierDrawerProps) {
   useEffect(() => {
     if (!project) return;
@@ -32,6 +42,21 @@ export function ProjectDossierDrawer({
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [onClose, project]);
+
+  const currentIdx = project
+    ? FEATURED_PROJECTS.findIndex((p) => p.id === project.id)
+    : -1;
+  const prevProject =
+    currentIdx >= 0
+      ? FEATURED_PROJECTS[
+          (currentIdx - 1 + FEATURED_PROJECTS.length) %
+            FEATURED_PROJECTS.length
+        ]
+      : null;
+  const nextProject =
+    currentIdx >= 0
+      ? FEATURED_PROJECTS[(currentIdx + 1) % FEATURED_PROJECTS.length]
+      : null;
 
   return (
     <AnimatePresence>
@@ -87,7 +112,10 @@ export function ProjectDossierDrawer({
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 space-y-8 overflow-y-auto px-6 py-7 sm:px-8">
+            <div
+              key={project.id}
+              className="flex-1 space-y-8 overflow-y-auto px-6 py-7 sm:px-8"
+            >
               {/* Metrics strip */}
               <div className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
                 {project.metrics.map((metric) => (
@@ -101,6 +129,9 @@ export function ProjectDossierDrawer({
                   </div>
                 ))}
               </div>
+
+              {/* Inline SVG Architecture Plate */}
+              <ArchitectureDiagram projectId={project.id} />
 
               {/* Overview & Problem */}
               <section>
@@ -189,7 +220,7 @@ export function ProjectDossierDrawer({
                 </ul>
               </section>
 
-              {/* Stack */}
+              {/* Stack & External links */}
               <section className="border-t border-border pt-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
                   Technologies Used
@@ -204,34 +235,65 @@ export function ProjectDossierDrawer({
                     </span>
                   ))}
                 </div>
+
+                {(project.repoUrl || project.liveUrl) ? (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {project.repoUrl ? (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1.5 rounded-sm border border-border-strong bg-surface px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
+                      >
+                        View Repository
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ) : null}
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1.5 rounded-sm bg-accent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-ink transition-opacity hover:opacity-90"
+                      >
+                        Visit Product
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
               </section>
             </div>
 
-            {/* Footer Actions */}
-            {(project.repoUrl || project.liveUrl) ? (
-              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border bg-surface px-6 py-4 sm:px-8">
-                {project.repoUrl ? (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-sm border border-border-strong bg-bg px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
-                  >
-                    View Repository
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                ) : null}
-                {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-accent px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-ink transition-opacity hover:opacity-90"
-                  >
-                    Visit Product
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                ) : null}
+            {/* Footer Prev / Next Dossier Navigation */}
+            {prevProject && nextProject ? (
+              <div className="flex items-center justify-between gap-3 border-t border-border bg-surface px-6 py-3.5 sm:px-8">
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(prevProject)}
+                  className="inline-flex items-center gap-2 text-left font-mono text-[11px] text-ink-secondary transition-colors hover:text-accent"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    <span className="block text-[9px] uppercase tracking-[0.1em] text-ink-muted">
+                      Previous
+                    </span>
+                    {prevProject.title}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectProject(nextProject)}
+                  className="inline-flex items-center gap-2 text-right font-mono text-[11px] text-ink-secondary transition-colors hover:text-accent"
+                >
+                  <span>
+                    <span className="block text-[9px] uppercase tracking-[0.1em] text-ink-muted">
+                      Next
+                    </span>
+                    {nextProject.title}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                </button>
               </div>
             ) : null}
           </motion.aside>

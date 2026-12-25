@@ -4,10 +4,12 @@ import type {
   CitationNote,
   EducationEntry,
   ExperienceRole,
+  GroundedQAEntry,
   ProfileConfig,
   ProjectCaseStudy,
   SecondaryWorkItem,
   SkillGroup,
+  WorkFilterTag,
 } from "@/types/portfolio";
 
 /**
@@ -37,6 +39,8 @@ export const PROFILE: ProfileConfig = {
   linkedinUrl: "https://www.linkedin.com/",
   githubUrl: "https://github.com/Aditya5212",
   githubSecondaryUrl: "https://github.com/aditya-dange-m0",
+  // Drop your PDF at public/resume.pdf and uncomment below to enable Download CV buttons:
+  // resumeUrl: "/resume.pdf",
   availability: "Open to Full-Stack AI & Agentic Systems roles",
   metrics: [
     {
@@ -391,6 +395,7 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     status: "Internal",
     featured: true,
     domain: "Document Intelligence · Multi-Agent RAG",
+    tags: ["RAG / Retrieval", "Multi-Agent", "Full-Stack"],
     summary:
       "End-to-end AI platform serving 60–65 evaluation staff across 4,000–5,000 evaluation documents—housing Criteria Evidence Extractor, Stakeholder Mapping, IOE AI Assistant, and automated dashboards behind one Entra ID–secured foundation.",
     problem:
@@ -465,6 +470,7 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     status: "Open Source",
     featured: true,
     domain: "Agent Infrastructure · Workflow Compiler",
+    tags: ["Multi-Agent", "Open Source"],
     summary:
       "A persistent FastAPI + LangGraph orchestration backend for dynamic agent creation, encrypted tool credentials, sandboxed HTTP/Python/SQL execution, and declarative JSON-to-LangGraph workflows with human approval gates.",
     problem:
@@ -536,6 +542,7 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     status: "Open Source",
     featured: true,
     domain: "Multi-Agent Systems · Protocols",
+    tags: ["Multi-Agent", "RAG / Retrieval", "Open Source"],
     summary:
       "Decoupled multi-agent research engine separating the client, A2A agent server, and MCP research-tool server—combining local knowledge-base retrieval with asynchronous web research over token-authenticated calls.",
     problem:
@@ -593,6 +600,7 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     status: "Production",
     featured: true,
     domain: "Full-Stack Product · Agentic RAG",
+    tags: ["RAG / Retrieval", "Full-Stack"],
     summary:
       "Owned major portions of the Next.js frontend and helped evolve document intelligence from static RAG and direct LLM calls into agent-directed, page-level retrieval for a platform serving 10,000+ users.",
     problem:
@@ -649,6 +657,7 @@ export const SECONDARY_WORK: SecondaryWorkItem[] = [
     org: "M0 Ventures",
     year: "2025–2026",
     status: "Production",
+    tags: ["Multi-Agent", "Full-Stack"],
     summary:
       "Orchestrator–subagent platform using Next.js, NestJS, and Python with context isolation, summarization, offloading, concurrent sandbox lifecycle snapshots, and image/video generation.",
     stack: ["Next.js", "NestJS", "Python", "Sandboxes", "Multi-Agent"],
@@ -665,6 +674,7 @@ export const SECONDARY_WORK: SecondaryWorkItem[] = [
     org: "M0 Ventures",
     year: "2025–2026",
     status: "Internal",
+    tags: ["Multi-Agent"],
     summary:
       "MCP-enabled AI assistant with automatic tool selection across Google and Microsoft ecosystems, custom MCP servers, and automated document/presentation generation.",
     stack: ["MCP", "Tool Selection", "Google Workspace", "Microsoft 365"],
@@ -680,6 +690,7 @@ export const SECONDARY_WORK: SecondaryWorkItem[] = [
     org: "UN IFAD / IOE",
     year: "2026",
     status: "Beta",
+    tags: ["RAG / Retrieval", "Multi-Agent"],
     summary:
       "LLM-based structured extraction over 92 formal Management–IOE audit trails (2022–2026 YTD) preserving exact speaker attribution, quotation verification, and physical PDF pages.",
     stack: ["Structured Extraction", "Versioned Prompts", "Taxonomy", "QA Gates"],
@@ -695,6 +706,7 @@ export const SECONDARY_WORK: SecondaryWorkItem[] = [
     org: "UN IFAD / IOE",
     year: "2026",
     status: "Internal",
+    tags: ["Full-Stack", "RAG / Retrieval"],
     summary:
       "Standalone AI tool independently developed for IOE evaluation workflows alongside contributions to Grant Agreement Analysis and automated digest pipelines.",
     stack: ["Python", "Next.js", "LLM Extraction", "n8n"],
@@ -710,6 +722,7 @@ export const SECONDARY_WORK: SecondaryWorkItem[] = [
     org: "M0 Ventures",
     year: "2025–2026",
     status: "Internal",
+    tags: ["RAG / Retrieval", "Multi-Agent"],
     summary:
       "Document indexing, page-level retrieval tools, and agent-directed exploration backed by FastAPI microservices packaged in Docker for DevOps deployment.",
     stack: ["FastAPI", "Docker", "Page-Level RAG", "Python"],
@@ -1004,3 +1017,68 @@ export const NAV_ITEMS = [
   { id: "capabilities", label: "Stack", index: "04" },
   { id: "contact", label: "Contact", index: "05" },
 ] as const;
+
+export const WORK_FILTERS: WorkFilterTag[] = [
+  "All",
+  "RAG / Retrieval",
+  "Multi-Agent",
+  "Full-Stack",
+  "Open Source",
+];
+
+/**
+ * Curated deterministic Q&A index backing the interactive Grounded Q&A strip.
+ * Zero external API keys required; every answer links back to monograph citations.
+ */
+export const GROUNDED_QA: GroundedQAEntry[] = [
+  {
+    id: "hybrid-rag",
+    question: "How did you design hybrid RAG in EvalLens?",
+    category: "Retrieval",
+    answer:
+      "EvalLens runs multi-query BM25 lexical search alongside semantic vector search inside pgvector, merges ranked candidates with Reciprocal Rank Fusion (RRF), and switches adaptively between broad-context pass-through and targeted page-level reading—so criterion agents cite exact source pages instead of isolated snippets.",
+    citationIds: [1, 2],
+    relatedProjectId: "evallens",
+    keywords: ["rag", "hybrid", "bm25", "rrf", "retrieval", "evallens", "vector", "search", "pgvector"],
+  },
+  {
+    id: "un-ifad-ownership",
+    question: "What do you actually own at UN IFAD?",
+    category: "Experience",
+    answer:
+      "I own end-to-end architecture and development of EvalLens—from Next.js frontend and Microsoft Entra ID auth to PostgreSQL/Prisma/pgvector, Azure OpenAI orchestration, and CI/CD coordination with ICT. I also built the Criteria Evidence Extractor, Stakeholder Mapping workflow, IOE AI Assistant retrieval, and the standalone AI Qualitative Data Collector.",
+    citationIds: [1, 2],
+    relatedProjectId: "evallens",
+    keywords: ["ifad", "un", "united nations", "ioe", "own", "role", "responsibility", "entra"],
+  },
+  {
+    id: "langgraph-compiler",
+    question: "Why compile JSON to LangGraph in Base-Agent?",
+    category: "Agent Infra",
+    answer:
+      "Hardcoding chains makes dynamic agent workflows fragile to edit and inspect. Compiling declarative JSON specs into LangGraph topologies across 8 validated node types lets operators configure encrypted tools, conditional routing, human approval gates, runtime budgets, and PostgreSQL checkpoint recovery—all backed by 194 offline tests.",
+    citationIds: [4],
+    relatedProjectId: "base-agent",
+    keywords: ["base-agent", "langgraph", "json", "compiler", "checkpoint", "tests", "approval", "sandbox"],
+  },
+  {
+    id: "a2a-mcp",
+    question: "How do you combine A2A and MCP in practice?",
+    category: "Protocols",
+    answer:
+      "In Deep Research Engine, A2A handles agent-to-agent planning and delegation while MCP isolates external tool contracts (local KB retrieval and async web research) behind token-authenticated boundaries. I applied the same MCP tool separation in SuperAgent at M0 Ventures across Google and Microsoft ecosystems.",
+    citationIds: [4],
+    relatedProjectId: "deep-research-engine",
+    keywords: ["a2a", "mcp", "protocol", "superagent", "deep research", "tool", "async"],
+  },
+  {
+    id: "docxter-impact",
+    question: "How did DocXter evolve from static to agentic RAG?",
+    category: "Product",
+    answer:
+      "At CloudRedux (serving 10,000+ users), we moved away from single-pass static RAG and direct LLM calls toward agent-directed, page-level retrieval with metrics tools—paired with clearer Next.js document interaction flows and streaming progress states so users trust multi-step responses.",
+    citationIds: [3],
+    relatedProjectId: "docxter",
+    keywords: ["docxter", "cloudredux", "users", "frontend", "nextjs", "static", "agentic"],
+  },
+];

@@ -19,6 +19,7 @@ import {
   SECONDARY_WORK,
 } from "@/data/profile";
 import { useTheme } from "./ThemeProvider";
+import { useToast } from "@/components/ui/ToastProvider";
 import type { ProjectCaseStudy } from "@/types/portfolio";
 
 interface CommandItem {
@@ -45,6 +46,7 @@ export function CommandPalette({
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const { theme, toggleTheme } = useTheme();
+  const { showToast } = useToast();
 
   const items = useMemo<CommandItem[]>(() => {
     const sections: CommandItem[] = NAV_ITEMS.map((nav) => ({
@@ -110,7 +112,10 @@ export function CommandPalette({
         subtitle: PROFILE.email,
         icon: <Copy className="h-3.5 w-3.5" />,
         onSelect: () => {
-          navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
+          navigator.clipboard
+            ?.writeText(PROFILE.email)
+            .then(() => showToast(`Copied ${PROFILE.email}`))
+            .catch(() => {});
           onClose();
         },
       },
@@ -128,7 +133,7 @@ export function CommandPalette({
     ];
 
     return [...studies, ...secondary, ...sections, ...actions];
-  }, [onClose, onSelectProject, theme, toggleTheme]);
+  }, [onClose, onSelectProject, showToast, theme, toggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
