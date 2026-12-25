@@ -1,0 +1,31 @@
+# Dependencies and build outputs
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+
+# Version control and IDE metadata
+.git
+.gitignore
+.vscode
+.idea
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Private documents and non-runtime docs
+*.docx
+*.pdf
+!public/*.pdf
+README.md
+AGENTS.md
+
+# Misc
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db

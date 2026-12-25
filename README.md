@@ -22,6 +22,10 @@ Built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and
 ## Project Structure
 
 ```text
+next.config.ts            # Next.js config (standalone output for Docker)
+Dockerfile                # Multi-stage production container (Render-ready)
+.dockerignore             # Excludes local artifacts, secrets, and private docs
+render.yaml               # Optional one-click Render Blueprint manifest
 src/
 ├── app/
 │   ├── globals.css           # Tailwind v4 tokens (Light Vellum & Dark Graphite), grain & grid utilities
@@ -83,10 +87,50 @@ All portfolio content lives in **`src/data/profile.ts`**:
 
 ## Deployment
 
-Works out of the box on **Vercel** (zero extra config) or any Node.js host supporting Next.js 15 App Router:
+### Option A — Deploy on Render (Docker)
 
+This repo ships with a multi-stage `Dockerfile` (`output: "standalone"` in `next.config.ts`), a `.dockerignore`, and an optional `render.yaml` Blueprint.
+
+#### Using the Render Dashboard (Manual Web Service)
 1. Push the repository to GitHub (keep private career source files like `*.docx` untracked).
-2. Import the repo in Vercel and deploy with default `pnpm` settings.
+2. In the [Render Dashboard](https://dashboard.render.com/), click **New → Web Service** and connect your GitHub repo.
+3. Configure the service:
+   - **Runtime:** `Docker`
+   - **Dockerfile Path:** `./Dockerfile`
+   - **Docker Context:** `.`
+   - **Health Check Path:** `/`
+4. Click **Create Web Service**. Render injects `PORT` automatically (typically `10000`); the container binds to `0.0.0.0` and starts Next.js standalone `server.js`.
+5. Once live, set `metadataBase` in `src/app/layout.tsx` to your Render or custom domain URL so OpenGraph/Twitter image links resolve cleanly, then redeploy.
+
+> **Using Render's `Node` runtime instead of `Docker`?**
+> Because `next.config.ts` uses `output: "standalone"` for the Docker image, **don't** run plain `pnpm run start` directly on Render's Node runtime (Next.js warns against `next start` with standalone output). Either switch **Language / Runtime → `Docker`** (recommended—Render hides Build/Start Command and uses `Dockerfile`), **or** if you stay on `Node`, use:
+> - **Build Command:** `pnpm install --frozen-lockfile && pnpm run build && mkdir -p public .next/standalone/public && cp -r public/. .next/standalone/public && cp -r .next/static .next/standalone/.next/static`
+> - **Start Command:** `HOSTNAME=0.0.0.0 node .next/standalone/server.js`
+
+> **Free-tier note:** Render free web services spin down after inactivity, so the first request after idle may take a few seconds to wake up.
+
+#### Using the Render Blueprint (`render.yaml`)
+1. Push the repo to GitHub.
+2. In Render, click **New → Blueprint**, select your repo, and Render will auto-configure the Docker web service from [render.yaml](render.yaml).
+
+#### Test the Docker Image Locally
+```bash
+# Build the image
+docker build -t aditya-dange-portfolio .
+
+# Run locally on http://localhost:3005 (simulating Render's custom PORT)
+docker run --rm -p 3005:10000 -e PORT=10000 aditya-dange-portfolio
+```
+
+#### Adding a Downloadable Resume PDF
+Place your resume at `public/resume.pdf` and uncomment `resumeUrl: "/resume.pdf"` in `src/data/profile.ts`. The `.dockerignore` explicitly keeps `public/*.pdf` while excluding private `*.docx` and root-level `*.pdf` files from the container image.
+
+---
+
+### Option B — Deploy on Vercel
+
+1. Push the repository to GitHub.
+2. Import the repo in Vercel and deploy with default `pnpm` settings (no extra config required).
 3. Add your production domain to `metadataBase` in `src/app/layout.tsx`.
 
 ---

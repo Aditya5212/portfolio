@@ -56,3 +56,12 @@ pnpm run start            # Serve production build
 - Use concise conventional commit messages (`feat:`, `fix:`, `chore:`, `docs:`).
 - Always verify `pnpm exec tsc --noEmit` and `pnpm run build` pass before committing code changes.
 - Verify UI changes visually in the browser (light + dark mode, mobile + desktop) and check for zero console errors and zero horizontal overflow.
+
+### 7. Docker & Render Deployment
+- **Standalone output:** Keep `output: "standalone"` in `next.config.ts` so `Dockerfile` produces a minimal non-root (`nextjs:nodejs`) runtime image running `node server.js`.
+- **Network binding & dynamic `PORT`:** Always keep `HOSTNAME="0.0.0.0"` and respect `process.env.PORT` (Render injects `PORT` dynamically, typically `10000`). Do not hardcode `PORT` inside `render.yaml`.
+- **Package manager parity:** Keep `pnpm@10.2.0` (activated via Corepack in `Dockerfile`) aligned with `pnpm-lock.yaml`, and always install with `--frozen-lockfile`.
+- **Optional `public/` assets:** Keep `RUN mkdir -p public && pnpm run build` in the `builder` stage so builds succeed whether or not `public/resume.pdf` exists. Keep `!public/*.pdf` and `*.docx` rules in `.dockerignore` so private career docs are never baked into container images.
+- **Health checks:** Keep `/` fast and returning HTTP `200` (used by both Docker `HEALTHCHECK` and Render `healthCheckPath: /`).
+- **Local container check:** Before major deployment changes, run `docker build -t aditya-dange-portfolio .` and test with `docker run --rm -p 3005:10000 -e PORT=10000 aditya-dange-portfolio`.
+- **Pre-deploy checklist:** Confirm `linkedinUrl` in `src/data/profile.ts` is populated, `metadataBase` in `src/app/layout.tsx` matches the live domain, and `pnpm exec tsc --noEmit` + `pnpm run build` pass.
