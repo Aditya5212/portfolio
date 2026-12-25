@@ -8,9 +8,11 @@ import { ProjectDossierDrawer } from "@/components/dossier/ProjectDossierDrawer"
 import { HeroSection } from "@/components/sections/HeroSection";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
 import { PipelineShowcase } from "@/components/sections/PipelineShowcase";
+import { GroundedQASection } from "@/components/sections/GroundedQASection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ReferencesSection } from "@/components/sections/ReferencesSection";
 import type { ProjectCaseStudy } from "@/types/portfolio";
 
 export function PortfolioApp() {
@@ -32,15 +34,25 @@ export function PortfolioApp() {
 
   return (
     <div className="relative z-10 flex min-h-screen flex-col">
+      {/* Keyboard accessibility skip link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-[11px] focus:uppercase focus:tracking-[0.08em] focus:text-accent-ink"
+      >
+        Skip to content
+      </a>
+
       <Header onOpenPalette={() => setPaletteOpen(true)} />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <HeroSection />
         <SelectedWorkSection onOpenDossier={setSelectedProject} />
         <PipelineShowcase />
+        <GroundedQASection onOpenDossier={setSelectedProject} />
         <ExperienceSection />
         <CapabilitiesSection />
         <ContactSection />
+        <ReferencesSection />
       </main>
 
       <Footer />
@@ -48,6 +60,7 @@ export function PortfolioApp() {
       <ProjectDossierDrawer
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+        onSelectProject={setSelectedProject}
       />
 
       <CommandPalette

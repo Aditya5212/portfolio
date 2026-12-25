@@ -27,8 +27,8 @@ export function CapabilitiesSection() {
             key={pillar.index}
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35, delay: idx * 0.04, ease: "easeOut" }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.26, delay: idx * 0.03, ease: "easeOut" }}
             className="flex flex-col justify-between bg-surface p-6 sm:p-7"
           >
             <div>

@@ -26,8 +26,8 @@ export function ExperienceSection() {
             key={role.id}
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, delay: idx * 0.05, ease: "easeOut" }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.28, delay: idx * 0.04, ease: "easeOut" }}
             className="grid gap-6 py-10 lg:grid-cols-12 lg:gap-10"
           >
             {/* Left metadata column */}
