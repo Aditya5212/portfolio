@@ -47,7 +47,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-4">
             <DualClock className="text-ink-secondary" />
             <span className="hidden sm:inline">·</span>
-            <span>Press ⌘K to navigate</span>
+            <span className="hidden sm:inline">Press ⌘K or ? for index</span>
           </div>
         </div>
       </div>

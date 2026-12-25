@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Command, Download, Menu, Printer, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/profile";
@@ -15,6 +15,24 @@ export function Header({ onOpenPalette }: HeaderProps) {
   const [activeId, setActiveId] = useState<string>("");
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const logoClicksRef = useRef<{ count: number; timer: number | null }>({
+    count: 0,
+    timer: null,
+  });
+
+  const handleLogoClick = () => {
+    const state = logoClicksRef.current;
+    state.count += 1;
+    if (state.timer) window.clearTimeout(state.timer);
+    if (state.count >= 3) {
+      state.count = 0;
+      window.dispatchEvent(new CustomEvent("ad:easter-memo"));
+      return;
+    }
+    state.timer = window.setTimeout(() => {
+      state.count = 0;
+    }, 600);
+  };
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -71,6 +89,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
         {/* Wordmark */}
         <a
           href="#top"
+          onClick={handleLogoClick}
           className="group flex items-center gap-2.5 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-border-strong bg-surface font-serif text-[14px] italic tracking-tight text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
@@ -126,7 +145,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
             type="button"
             onClick={onOpenPalette}
             aria-label="Open command palette"
-            className="inline-flex h-8 items-center gap-2 rounded-sm border border-border bg-surface px-2.5 font-mono text-[11px] text-ink-muted transition-colors hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex h-9 min-w-[36px] items-center justify-center gap-2 rounded-sm border border-border bg-surface px-2.5 font-mono text-[11px] text-ink-muted transition-colors hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:h-8"
           >
             <Command className="h-3 w-3" />
             <span className="hidden sm:inline">Index</span>
@@ -153,7 +172,7 @@ export function Header({ onOpenPalette }: HeaderProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border bg-surface text-ink-secondary transition-colors hover:border-border-strong hover:text-ink md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" strokeWidth={1.75} />

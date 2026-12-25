@@ -4,13 +4,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  Coffee,
   Copy,
   FileCode2,
   FolderGit2,
   Moon,
   Printer,
   Search,
+  Sparkles,
   Sun,
+  Terminal,
 } from "lucide-react";
 import {
   FEATURED_PROJECTS,
@@ -138,13 +141,57 @@ export function CommandPalette({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return items;
-    return items.filter(
+
+    const base = items.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
         item.subtitle.toLowerCase().includes(q) ||
         item.group.toLowerCase().includes(q)
     );
-  }, [items, query]);
+
+    const secrets: CommandItem[] = [];
+    if ("sudo".includes(q) || q.includes("sudo") || q.includes("hire")) {
+      secrets.push({
+        id: "secret-sudo",
+        group: "Actions",
+        title: "sudo hire aditya",
+        subtitle: "Hidden exhibit · elevated engineering privileges",
+        icon: <Sparkles className="h-3.5 w-3.5" />,
+        onSelect: () => {
+          window.dispatchEvent(new CustomEvent("ad:easter-sudo"));
+          onClose();
+        },
+      });
+    }
+    if ("eval".includes(q) || q.includes("test") || q.includes("pytest")) {
+      secrets.push({
+        id: "secret-eval",
+        group: "Actions",
+        title: "Run offline evaluation suite (194 tests)",
+        subtitle: "Hidden exhibit · Base-Agent terminal tribute",
+        icon: <Terminal className="h-3.5 w-3.5" />,
+        onSelect: () => {
+          window.dispatchEvent(new CustomEvent("ad:easter-eval"));
+          onClose();
+        },
+      });
+    }
+    if ("coffee".includes(q) || "chai".includes(q) || q.includes("espresso")) {
+      secrets.push({
+        id: "secret-coffee",
+        group: "Actions",
+        title: "Brew espresso (Rome edition)",
+        subtitle: "Hidden exhibit · Rome ⇄ Pune fuel status",
+        icon: <Coffee className="h-3.5 w-3.5" />,
+        onSelect: () => {
+          window.dispatchEvent(new CustomEvent("ad:easter-coffee"));
+          onClose();
+        },
+      });
+    }
+
+    return [...secrets, ...base];
+  }, [items, onClose, query]);
 
   useEffect(() => {
     setActiveIndex(0);

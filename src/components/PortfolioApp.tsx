@@ -13,6 +13,7 @@ import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ReferencesSection } from "@/components/sections/ReferencesSection";
+import { EasterEggEngine } from "@/components/easter-eggs/EasterEggEngine";
 import type { ProjectCaseStudy } from "@/types/portfolio";
 
 export function PortfolioApp() {
@@ -68,6 +69,8 @@ export function PortfolioApp() {
         onClose={() => setPaletteOpen(false)}
         onSelectProject={setSelectedProject}
       />
+
+      <EasterEggEngine />
     </div>
   );
 }
