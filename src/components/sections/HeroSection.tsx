@@ -5,13 +5,14 @@ import { ArrowDownRight, ArrowUpRight, Download, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CitationPin } from "@/components/ui/CitationPin";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { BlueprintCursorGrid } from "@/components/ui/BlueprintCursorGrid";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function HeroSection() {
   return (
-    <section
-      id="top"
-      className="relative mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-20"
-    >
+    <section id="top" className="relative">
+      <BlueprintCursorGrid variant="ambient">
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-20">
       {/* Top archival metadata ribbon */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
@@ -82,20 +83,24 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-bg transition-colors hover:bg-accent hover:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              Selected Work
-              <ArrowDownRight className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="inline-flex items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              Get in Touch
-            </a>
+            <MagneticButton strength={0.18} maxOffset={4}>
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-bg transition-colors hover:bg-accent hover:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                Selected Work
+                <ArrowDownRight className="h-3.5 w-3.5" />
+              </a>
+            </MagneticButton>
+            <MagneticButton strength={0.18} maxOffset={4}>
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex items-center gap-2 rounded-sm border border-border-strong bg-surface px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                Get in Touch
+              </a>
+            </MagneticButton>
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-1 font-mono text-[11px] text-ink-muted">
@@ -173,6 +178,8 @@ export function HeroSection() {
         above to inspect its backing project evidence—mirroring the traceability
         model behind EvalLens.
       </p>
+        </div>
+      </BlueprintCursorGrid>
     </section>
   );
 }

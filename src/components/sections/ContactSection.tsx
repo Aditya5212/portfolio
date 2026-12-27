@@ -3,6 +3,7 @@
 import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function ContactSection() {
   return (
@@ -31,13 +32,15 @@ export function ContactSection() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-ink transition-opacity hover:opacity-90"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                {PROFILE.email}
-              </a>
+              <MagneticButton strength={0.16} maxOffset={4}>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex items-center gap-2 rounded-sm bg-accent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-accent-ink transition-opacity hover:opacity-90"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  {PROFILE.email}
+                </a>
+              </MagneticButton>
               <CopyEmailButton email={PROFILE.email} />
               {PROFILE.resumeUrl ? (
                 <a

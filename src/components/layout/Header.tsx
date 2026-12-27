@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Command, Download, Menu, Printer, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/profile";
 import { ThemeToggle } from "./ThemeToggle";
+import { MagneticButton } from "@/components/ui/MagneticButton";
 import { cn } from "@/lib/utils";
 
 interface HeaderProps {
@@ -87,21 +88,23 @@ export function Header({ onOpenPalette }: HeaderProps) {
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         {/* Wordmark */}
-        <a
-          href="#top"
-          onClick={handleLogoClick}
-          className="group flex items-center gap-2.5 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-border-strong bg-surface font-serif text-[14px] italic tracking-tight text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
-            {PROFILE.monogram}
-          </span>
-          <span className="font-sans text-[13px] font-semibold tracking-[-0.01em]">
-            {PROFILE.firstName}{" "}
-            <span className="hidden font-normal text-ink-secondary sm:inline">
-              {PROFILE.lastName}
+        <MagneticButton strength={0.2} maxOffset={3}>
+          <a
+            href="#top"
+            onClick={handleLogoClick}
+            className="group flex items-center gap-2.5 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-border-strong bg-surface font-serif text-[14px] italic tracking-tight text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
+              {PROFILE.monogram}
             </span>
-          </span>
-        </a>
+            <span className="font-sans text-[13px] font-semibold tracking-[-0.01em]">
+              {PROFILE.firstName}{" "}
+              <span className="hidden font-normal text-ink-secondary sm:inline">
+                {PROFILE.lastName}
+              </span>
+            </span>
+          </a>
+        </MagneticButton>
 
         {/* Primary Navigation (Desktop) */}
         <nav
@@ -131,28 +134,32 @@ export function Header({ onOpenPalette }: HeaderProps) {
         {/* Actions */}
         <div className="flex items-center gap-2">
           {PROFILE.resumeUrl ? (
-            <a
-              href={PROFILE.resumeUrl}
-              download
-              className="hidden h-8 items-center gap-1.5 rounded-sm border border-accent/30 bg-accent-soft px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-accent transition-colors hover:bg-accent hover:text-accent-ink sm:inline-flex"
-            >
-              <Download className="h-3 w-3" />
-              CV
-            </a>
+            <MagneticButton strength={0.2} maxOffset={3} className="hidden sm:inline-flex">
+              <a
+                href={PROFILE.resumeUrl}
+                download
+                className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-accent/30 bg-accent-soft px-2.5 font-mono text-[10px] uppercase tracking-[0.08em] text-accent transition-colors hover:bg-accent hover:text-accent-ink"
+              >
+                <Download className="h-3 w-3" />
+                CV
+              </a>
+            </MagneticButton>
           ) : null}
 
-          <button
-            type="button"
-            onClick={onOpenPalette}
-            aria-label="Open command palette"
-            className="inline-flex h-9 min-w-[36px] items-center justify-center gap-2 rounded-sm border border-border bg-surface px-2.5 font-mono text-[11px] text-ink-muted transition-colors hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:h-8"
-          >
-            <Command className="h-3 w-3" />
-            <span className="hidden sm:inline">Index</span>
-            <kbd className="hidden rounded-[2px] border border-border bg-bg px-1 py-px text-[9px] text-ink-muted sm:inline">
-              ⌘K
-            </kbd>
-          </button>
+          <MagneticButton strength={0.18} maxOffset={3}>
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              aria-label="Open command palette"
+              className="inline-flex h-9 min-w-[36px] items-center justify-center gap-2 rounded-sm border border-border bg-surface px-2.5 font-mono text-[11px] text-ink-muted transition-colors hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:h-8"
+            >
+              <Command className="h-3 w-3" />
+              <span className="hidden sm:inline">Index</span>
+              <kbd className="hidden rounded-[2px] border border-border bg-bg px-1 py-px text-[9px] text-ink-muted sm:inline">
+                ⌘K
+              </kbd>
+            </button>
+          </MagneticButton>
 
           <button
             type="button"

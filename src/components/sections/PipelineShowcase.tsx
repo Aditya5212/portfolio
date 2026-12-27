@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, Layers } from "lucide-react";
 import { ARCHITECTURE_PIPELINES } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { BlueprintCursorGrid } from "@/components/ui/BlueprintCursorGrid";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,11 +59,19 @@ export function PipelineShowcase() {
               className={cn(
                 "relative min-h-[36px] rounded-sm border px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                 isSelected
-                  ? "border-accent bg-accent text-accent-ink"
+                  ? "border-accent text-accent-ink"
                   : "border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink"
               )}
             >
-              {pipeline.tabLabel}
+              {isSelected ? (
+                <motion.span
+                  layoutId="pipeline-tab-active"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 -z-0 rounded-[3px] bg-accent"
+                  aria-hidden="true"
+                />
+              ) : null}
+              <span className="relative z-10">{pipeline.tabLabel}</span>
             </button>
           );
         })}
@@ -83,18 +92,38 @@ export function PipelineShowcase() {
           </span>
         </div>
 
-        {/* Interactive Node Flow Canvas */}
-        <div className="blueprint-grid border-b border-border px-5 py-8 sm:px-6">
+        {/* Interactive Node Flow Canvas with cursor-reactive blueprint grid */}
+        <BlueprintCursorGrid className="blueprint-grid border-b border-border px-5 py-8 sm:px-6">
           <p className="mb-6 max-w-2xl text-[13px] leading-relaxed text-ink-secondary">
             {activePipeline.summary}
           </p>
 
-          <div className="flex flex-col gap-3 md:flex-row md:items-stretch md:gap-2">
+          <motion.div
+            key={activePipeline.id}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: "some" }}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: 0.055 },
+              },
+            }}
+            className="flex flex-col gap-3 md:flex-row md:items-stretch md:gap-2"
+          >
             {activePipeline.stages.map((stage, idx) => {
               const isActive = idx === stageIndex;
               return (
-                <div
+                <motion.div
                   key={stage.id}
+                  variants={{
+                    hidden: { opacity: 0, y: 10 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.28, ease: "easeOut" },
+                    },
+                  }}
                   className="flex flex-1 items-center gap-2"
                 >
                   <button
@@ -105,7 +134,7 @@ export function PipelineShowcase() {
                       "group relative flex h-full w-full flex-col justify-between rounded-sm border p-3.5 text-left transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                       isActive
                         ? "border-accent bg-surface-elevated shadow-sm ring-1 ring-accent/25"
-                        : "border-border bg-surface/90 hover:border-border-strong hover:bg-surface-elevated"
+                        : "border-border bg-surface/90 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -118,14 +147,23 @@ export function PipelineShowcase() {
                         {stage.index}
                       </span>
                       <span
-                        className={cn(
-                          "h-1.5 w-1.5 rounded-full transition-colors",
-                          isActive
-                            ? "bg-accent"
-                            : "bg-border-strong group-hover:bg-ink-muted"
-                        )}
+                        className="relative flex h-2 w-2 items-center justify-center"
                         aria-hidden="true"
-                      />
+                      >
+                        {isActive ? (
+                          <motion.span
+                            layoutId="stage-active-dot"
+                            transition={{
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 30,
+                            }}
+                            className="h-1.5 w-1.5 rounded-full bg-accent"
+                          />
+                        ) : (
+                          <span className="h-1.5 w-1.5 rounded-full bg-border-strong transition-colors group-hover:bg-ink-muted" />
+                        )}
+                      </span>
                     </div>
 
                     <div className="mt-4">
@@ -144,11 +182,11 @@ export function PipelineShowcase() {
                       aria-hidden="true"
                     />
                   ) : null}
-                </div>
+                </motion.div>
               );
             })}
-          </div>
-        </div>
+          </motion.div>
+        </BlueprintCursorGrid>
 
         {/* Live Stage Inspection Readout */}
         <AnimatePresence mode="wait">
