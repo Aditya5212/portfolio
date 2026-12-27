@@ -35,7 +35,7 @@ export const PROFILE: ProfileConfig = {
   coordinatesCurrent: "41.8902° N, 12.4922° E",
   email: "adityadange135@gmail.com",
   phone: "+91-7972003505",
-  linkedinUrl: "https://linkedin.com/in/aditya-dange-adi01",
+  linkedinUrl: "https://www.linkedin.com/in/aditya-dange-adi01",
   githubUrl: "https://github.com/Aditya5212",
   githubSecondaryUrl: "https://github.com/aditya-dange-m0",
   resumeUrl: "/resume.pdf",
@@ -80,7 +80,7 @@ export const PROFILE: ProfileConfig = {
     },
     {
       label: "LinkedIn",
-      href: "https://linkedin.com/in/aditya-dange-adi01",
+      href: "https://www.linkedin.com/in/aditya-dange-adi01",
       handle: "in/aditya-dange-adi01",
       external: true,
     },
