@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { EXPERIENCE } from "@/data/profile";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { CitationPin } from "@/components/ui/CitationPin";
@@ -36,7 +37,19 @@ export function ExperienceSection() {
                 {role.period}
               </p>
               <h3 className="mt-2 font-serif text-[28px] leading-[1.1] text-ink">
-                {role.orgShort}
+                {role.companyUrl ? (
+                  <a
+                    href={role.companyUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group/org inline-flex items-baseline gap-1.5 transition-colors hover:text-accent"
+                  >
+                    <span>{role.orgShort}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-muted transition-colors group-hover/org:text-accent" />
+                  </a>
+                ) : (
+                  role.orgShort
+                )}
               </h3>
               <p className="mt-1 text-[13.5px] font-medium text-ink-secondary">
                 {role.role}

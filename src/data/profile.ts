@@ -35,12 +35,10 @@ export const PROFILE: ProfileConfig = {
   coordinatesCurrent: "41.8902° N, 12.4922° E",
   email: "adityadange135@gmail.com",
   phone: "+91-7972003505",
-  // Replace with your exact profile slug, e.g. https://www.linkedin.com/in/your-handle
-  linkedinUrl: "https://www.linkedin.com/",
+  linkedinUrl: "https://linkedin.com/in/aditya-dange-adi01",
   githubUrl: "https://github.com/Aditya5212",
   githubSecondaryUrl: "https://github.com/aditya-dange-m0",
-  // Drop your PDF at public/resume.pdf and uncomment below to enable Download CV buttons:
-  // resumeUrl: "/resume.pdf",
+  resumeUrl: "/resume.pdf",
   availability: "Open to Full-Stack AI & Agentic Systems roles",
   metrics: [
     {
@@ -82,8 +80,8 @@ export const PROFILE: ProfileConfig = {
     },
     {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/",
-      handle: "Connect on LinkedIn",
+      href: "https://linkedin.com/in/aditya-dange-adi01",
+      handle: "in/aditya-dange-adi01",
       external: true,
     },
   ],
@@ -309,73 +307,89 @@ suite: "194 offline tests"`,
   },
   {
     id: "deep-research",
-    tabLabel: "Deep Research (A2A + MCP)",
-    title: "Decoupled Multi-Service Research Architecture",
-    orgTag: "Independent · Python",
+    tabLabel: "Deep Research Engine",
+    title: "4-Plane Multi-Agent Architecture (A2A 1.0 · MCP · Kafka · PG)",
+    orgTag: "Open Source · Python",
     summary:
-      "Separates client interaction, agent reasoning (A2A), and external research tooling (MCP) into clean authenticated services.",
+      "Separates orchestration, remote agent execution (A2A 1.0), read-only tool hosting (FastMCP 4), event streaming (Kafka), and durable state (PostgreSQL 17) across decoupled services.",
     stages: [
       {
-        id: "client",
+        id: "orchestrator",
         index: "01",
-        label: "Client Gateway",
-        shortRole: "Request & state",
-        tech: ["Python", "Token Auth"],
+        label: "UI + Orchestrator",
+        shortRole: "FastAPI · LangGraph",
+        tech: ["FastAPI", "LangGraph", "Streamlit", "SSE"],
         description:
-          "Issues scoped research tasks with token-based authentication, tracks conversation state, and handles asynchronous result callbacks.",
+          "Isolated HTTP/SSE Streamlit UI (:8501) talks only to the FastAPI + LangGraph orchestrator (:8000), which plans, enforces autonomy policies (supervised, balanced, autonomous), delegates tasks, and synthesizes cited reports.",
         decision:
-          "Keeping the client thin lets multiple interfaces drive the same research engine without coupling to agent internals.",
-        artifactSnippet: `POST /tasks/research
-Authorization: Bearer <scoped-token>
-payload: { "query": "...", "kb_scope": "local" }`,
+          "External MCP tools never bind directly to the orchestrator—enforcing strict separation between planning/budget control and tool execution.",
+        artifactSnippet: `POST /research/chat
+{
+  "thread_id": "t_019",
+  "autonomy_level": "balanced",
+  "max_tool_calls": 12
+}`,
       },
       {
         id: "a2a",
         index: "02",
-        label: "A2A Agent Server",
-        shortRole: "Planning & delegation",
-        tech: ["A2A Protocol", "Task Planner"],
+        label: "A2A 1.0 Server",
+        shortRole: "Control & Task Plane",
+        tech: ["A2A 1.0", "JSON-RPC", "SSE", "HITL"],
         description:
-          "Decomposes broad prompts into targeted sub-questions, manages multi-step research state, and coordinates parallel discovery paths.",
+          "Remote domain sub-agent server (:8002/agent/) executes delegated sub-questions over A2A 1.0 JSON-RPC/SSE with context_id thread reuse and TASK_STATE_INPUT_REQUIRED pause/resume for two-tier HITL approvals.",
         decision:
-          "Standardizing agent-to-agent boundaries via A2A makes the research planner composable across other multi-agent systems.",
-        artifactSnippet: `plan: [
-  "subquery_1: local_kb_evidence",
-  "subquery_2: recent_web_sources",
-  "synthesize: cross_verify_claims"
-]`,
+          "Task dispatch and HITL resumes stay on synchronous/SSE A2A HTTP—never conflated with the async observability bus.",
+        artifactSnippet: `GET /agent/.well-known/agent-card.json
+state: "TASK_STATE_INPUT_REQUIRED"
+resume: POST /research/session/{id}/resume`,
       },
       {
         id: "mcp",
         index: "03",
-        label: "MCP Tool Server",
-        shortRole: "Isolated capabilities",
-        tech: ["MCP", "Async IO"],
+        label: "FastMCP 4 Plugins",
+        shortRole: "7 Read-Only Servers",
+        tech: ["FastMCP 4", "Streamable HTTP", "MCP"],
         description:
-          "Exposes web search, content extraction, and local knowledge-base retrieval through clean Model Context Protocol tool contracts.",
+          "Mounts 7 independent read-only Streamable HTTP endpoints (/arxiv, /github, /sec, /packages, /hn, /osv, /tavily) exclusively to A2A sub-agents—hot-connectable live from the UI with zero restarts.",
         decision:
-          "MCP decouples tool lifecycle and rate limits from agent reasoning—tools can evolve independently of the planner.",
-        artifactSnippet: `tools: [
-  "kb.retrieve_chunks",
-  "web.async_search",
-  "web.fetch_extract"
+          "Filters out autonomous tavily_research on connect so every sub-agent stays bounded by step-by-step budget and HITL policy.",
+        artifactSnippet: `plugins: [
+  "/arxiv/mcp", "/github/mcp", "/sec/mcp",
+  "/packages/mcp", "/hn/mcp", "/osv/mcp",
+  "/tavily/mcp" // tavily_research filtered
 ]`,
       },
       {
-        id: "merge",
+        id: "kafka",
         index: "04",
-        label: "Async Synthesis",
-        shortRole: "Grounded response",
-        tech: ["Local RAG", "Web RAG"],
+        label: "Kafka + DLQ",
+        shortRole: "Event & Observability",
+        tech: ["Apache Kafka", "DLQ", "Schema v1.0"],
         description:
-          "Runs asynchronous web research alongside private corpus retrieval, reconciles findings, and returns a grounded synthesis to the caller.",
+          "Streams structured progress, tool calls, HITL transitions, and errors via research.events (keyed by thread_id) to the UI over SSE—complete with Dead Letter Queue (research.events.dlq), embedded Schema Registry v1.0, and in-memory fallback.",
         decision:
-          "Returning verified async results prevents request timeouts on deep multi-source queries.",
-        artifactSnippet: `{
-  "status": "completed",
-  "sources": { "local": 6, "web": 9 },
-  "grounded": true
-}`,
+          "Decouples real-time observability from task control so bursts or broker outages never drop research state or break delegation.",
+        artifactSnippet: `topic: "research.events"
+dlq:   "research.events.dlq"
+schema_version: "1.0" // SHA-256 checked
+fallback: "in-memory when offline"`,
+      },
+      {
+        id: "postgres",
+        index: "05",
+        label: "PostgreSQL 17",
+        shortRole: "Durability & Idempotency",
+        tech: ["PostgreSQL 17", "psycopg", "Checkpoints"],
+        description:
+          "Persists LangGraph conversation checkpoints, LLM-generated session_titles, and processed_events for atomic idempotent Kafka consumption (INSERT ... ON CONFLICT DO NOTHING).",
+        decision:
+          "One relational durability plane guarantees resumable sessions and duplicate-safe event processing backed by 28 offline unit tests.",
+        artifactSnippet: `tables: [
+  "checkpoints",      // LangGraph state
+  "session_titles",   // LLM titles
+  "processed_events"  // idempotent Kafka
+]`,
       },
     ],
   },
@@ -536,58 +550,77 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     id: "deep-research-engine",
     index: "03",
     title: "Deep Research Engine",
-    subtitle: "Multi-Service Grounded Research via A2A & MCP",
-    organization: "Independent Project",
+    subtitle: "4-Plane Multi-Agent Reference Architecture (A2A 1.0 · FastMCP 4 · Kafka · PG 17)",
+    organization: "Open Source · Personal Project",
     period: "2025 – 2026",
     status: "Open Source",
     featured: true,
-    domain: "Multi-Agent Systems · Protocols",
+    domain: "Multi-Agent Systems · Event Streaming",
     tags: ["Multi-Agent", "RAG / Retrieval", "Open Source"],
     summary:
-      "Decoupled multi-agent research engine separating the client, A2A agent server, and MCP research-tool server—combining local knowledge-base retrieval with asynchronous web research over token-authenticated calls.",
+      "Runnable multi-service reference architecture separating orchestration (FastAPI + LangGraph), remote agent execution (A2A 1.0), 7 hot-pluggable read-only MCP servers (FastMCP 4), Kafka event streaming with DLQ & schema registry, and PostgreSQL 17 durability—paired with an isolated HTTP/SSE Streamlit UI.",
     problem:
-      "Monolithic research scripts tangle prompt orchestration, web scraping, auth, and user session state together—making it hard to swap retrieval tools or scale slow asynchronous web research.",
+      "Monolithic research scripts mix orchestration, tool access, live observability, HITL pauses, and durable state inside one process—making it hard to enforce autonomy budgets, recover from stream failures, or swap external knowledge sources safely.",
     approach: [
-      "Split the system into three clear services: a thin client, an A2A agent server handling planning and iterative synthesis, and an MCP tool server exposing web and local KB tools.",
-      "Implemented token-based authentication between services to isolate tool access boundaries.",
-      "Engineered asynchronous web research dispatch so multi-source queries execute concurrently and return grounded outputs back to the requesting client.",
+      "Split the system into 4 explicit architectural planes across three Python servers (:8000 Orchestrator, :8002 A2A 1.0 sub-agent server, :8001 FastMCP 4 plugin server) plus an HTTP-only Streamlit UI (:8501) with zero backend imports.",
+      "Wired 7 independent read-only Streamable HTTP MCP plugins (arXiv, GitHub, SEC EDGAR, PyPI/npm, Hacker News, OSV/CVE, Tavily) exclusively to A2A sub-agents, allowing live connect/disconnect/custom HTTP plugin registration with zero restarts.",
+      "Implemented two-tier HITL autonomy policies (supervised, balanced, autonomous) using A2A 1.0 TASK_STATE_INPUT_REQUIRED pause/resume and context_id thread reuse.",
+      "Built a resilient Apache Kafka observability pipeline (research.events, research.events.dlq), Postgres-backed idempotent deduplication (processed_events), embedded JSON Schema Registry v1.0 with SHA-256 fingerprints, and an in-memory SSE fallback.",
+      "Added a zero-credit verification suite with 28 unit tests (DLQ, idempotency, schema drift, eval harness) plus an offline policy, citation, and cost evaluation runner (python -m evals.runner).",
     ],
     decisions: [
       {
-        title: "Clean A2A / MCP Separation of Concerns",
+        title: "Kafka Strictly for Observability, Not Task Dispatch",
         rationale:
-          "A2A standardizes agent delegation while MCP standardizes tool discovery and execution—each layer scales and evolves independently.",
+          "Task delegation and HITL resumes travel over A2A 1.0 HTTP/JSON-RPC while Kafka carries decoupled progress/error events—preventing broker hiccups from corrupting agent control flow.",
       },
       {
-        title: "Local KB + Live Web Synthesis",
+        title: "Sub-Agent-Only, Read-Only MCP Plugins",
         rationale:
-          "Combines private contextual grounding with fresh external research in one iterative workflow.",
+          "Keeps the orchestrator focused on planning, budgets, and cited synthesis while sub-agents access external knowledge safely—even filtering out tavily_research on connect to stay bounded.",
+      },
+      {
+        title: "Atomic Idempotency & In-Memory Fallback",
+        rationale:
+          "Combines Postgres INSERT ... ON CONFLICT DO NOTHING deduplication with graceful SSE fallback so the UI stays live even if Kafka is offline.",
       },
     ],
     outcomes: [
-      "Demonstrates production-minded multi-service agent topology using open interoperability protocols.",
-      "Published as a clean proof-of-concept architecture repository.",
+      "Delivered a runnable single-command multi-service stack (start_all.py --with-docker) with live Source Cards and one-click .md report export.",
+      "Ships 7 hot-pluggable read-only MCP knowledge providers plus custom HTTP MCP plugin support at runtime.",
+      "Verified with 28 zero-credit unit tests and an offline policy/citation/cost/schema eval harness.",
     ],
     metrics: [
-      { label: "Topology", value: "3 Services" },
-      { label: "Protocols", value: "A2A + MCP" },
-      { label: "Auth", value: "Token-Based" },
-      { label: "Execution", value: "Async" },
+      { label: "Planes", value: "4 Decoupled" },
+      { label: "MCP Plugins", value: "7 Read-Only" },
+      { label: "Unit Tests", value: "28 Zero-Credit" },
+      { label: "License", value: "MIT" },
     ],
-    stack: ["Python", "A2A", "MCP", "Async Web Research", "RAG", "Token Auth"],
-    repoUrl: "https://github.com/aditya-dange-m0/deep-research-poc",
+    stack: [
+      "Python 3.12",
+      "FastAPI",
+      "LangGraph",
+      "A2A 1.0",
+      "FastMCP 4",
+      "Apache Kafka",
+      "PostgreSQL 17",
+      "Streamlit",
+      "Docker Compose",
+    ],
+    repoUrl: "https://github.com/Aditya5212/deep-research-engine",
     spec: {
-      title: "Service Boundary Topology",
+      title: "4-Plane Service Topology",
       language: "text",
-      code: `[Client]
-   │  Token Auth + Task Payload
-   ▼
-[A2A Agent Server] ── Iterative Planning & State
-   │  MCP Tool Contracts
-   ▼
-[MCP Research Server]
-   ├── Local Knowledge Base (RAG)
-   └── Async Web Search & Extraction`,
+      code: `[Streamlit UI :8501] ── HTTP / SSE only (zero backend imports)
+         │
+         ▼
+[Main Orchestrator :8000]  FastAPI + LangGraph (autonomy · budgets · synthesis)
+    ├── Control Plane ───▶ [A2A 1.0 Server :8002]  JSON-RPC/SSE + HITL
+    │                           └── Tool Plane ──▶ [FastMCP 4 :8001]
+    │                                              arXiv · GitHub · SEC · PyPI/npm
+    │                                              HN · OSV/CVE · Tavily (read-only)
+    ├── Event Plane ─────▶ [Apache Kafka :9092]    research.events · DLQ · Schema v1.0
+    └── Durability Plane ─▶ [PostgreSQL 17 :5432]  checkpoints · titles · processed_events`,
     },
   },
   {
@@ -792,6 +825,7 @@ export const EXPERIENCE: ExperienceRole[] = [
     index: "01",
     organization: "United Nations — IFAD (Independent Office of Evaluation)",
     orgShort: "UN IFAD / IOE",
+    companyUrl: "https://www.ifad.org/",
     role: "AI & Data Intern",
     location: "Rome, Italy",
     period: "May 2026 – Present",
@@ -844,6 +878,7 @@ export const EXPERIENCE: ExperienceRole[] = [
     index: "02",
     organization: "M0 Ventures",
     orgShort: "M0 Ventures",
+    companyUrl: "https://www.linkedin.com/company/m0ventures/",
     role: "Full-Stack GenAI Engineer (Agentic Systems)",
     location: "Hyderabad, India",
     period: "Jun 2025 – May 2026",
@@ -889,6 +924,7 @@ export const EXPERIENCE: ExperienceRole[] = [
     index: "03",
     organization: "CloudRedux",
     orgShort: "CloudRedux",
+    companyUrl: "https://www.linkedin.com/company/cloudredux/",
     role: "GenAI Developer Intern",
     location: "Pune, India",
     period: "Jan 2025 – Jun 2025",
@@ -1063,13 +1099,13 @@ export const GROUNDED_QA: GroundedQAEntry[] = [
   },
   {
     id: "a2a-mcp",
-    question: "How do you combine A2A and MCP in practice?",
+    question: "How do you combine A2A, MCP, and Kafka in practice?",
     category: "Protocols",
     answer:
-      "In Deep Research Engine, A2A handles agent-to-agent planning and delegation while MCP isolates external tool contracts (local KB retrieval and async web research) behind token-authenticated boundaries. I applied the same MCP tool separation in SuperAgent at M0 Ventures across Google and Microsoft ecosystems.",
+      "In Deep Research Engine, the FastAPI + LangGraph orchestrator delegates over A2A 1.0 (JSON-RPC/SSE with HITL pause/resume), while 7 read-only FastMCP 4 plugins attach exclusively to A2A sub-agents. Kafka handles decoupled event streaming, DLQ, and Schema v1.0 observability—never task dispatch—backed by PostgreSQL 17 checkpoints and idempotency.",
     citationIds: [4],
     relatedProjectId: "deep-research-engine",
-    keywords: ["a2a", "mcp", "protocol", "superagent", "deep research", "tool", "async"],
+    keywords: ["a2a", "mcp", "kafka", "dlq", "protocol", "superagent", "deep research", "tool", "fastmcp", "postgres"],
   },
   {
     id: "docxter-impact",

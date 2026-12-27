@@ -140,6 +140,7 @@ export interface ExperienceRole {
   index: string;
   organization: string;
   orgShort: string;
+  companyUrl?: string;
   role: string;
   location: string;
   period: string;
