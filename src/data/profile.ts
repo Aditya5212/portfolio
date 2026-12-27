@@ -124,6 +124,14 @@ export const CITATIONS: Record<number, CitationNote> = {
     detail:
       "JSON-to-LangGraph compiler supporting 8 workflow node types, encrypted tool credentials, sandboxed Python/SQL/HTTP execution, PostgreSQL checkpointing, approval gates, and 194 offline tests.",
   },
+  5: {
+    id: 5,
+    label: "Deep Research Engine",
+    org: "Open Source",
+    source: "github.com/Aditya5212/deep-research-engine",
+    detail:
+      "4-plane multi-agent reference stack separating FastAPI + LangGraph orchestration (:8000), A2A 1.0 sub-agent server (:8002), 7 read-only FastMCP 4 plugins (:8001), Kafka + DLQ + Schema v1.0 observability, PostgreSQL 17 durability, and 28 zero-credit unit tests.",
+  },
 };
 
 /**
@@ -1103,7 +1111,7 @@ export const GROUNDED_QA: GroundedQAEntry[] = [
     category: "Protocols",
     answer:
       "In Deep Research Engine, the FastAPI + LangGraph orchestrator delegates over A2A 1.0 (JSON-RPC/SSE with HITL pause/resume), while 7 read-only FastMCP 4 plugins attach exclusively to A2A sub-agents. Kafka handles decoupled event streaming, DLQ, and Schema v1.0 observability—never task dispatch—backed by PostgreSQL 17 checkpoints and idempotency.",
-    citationIds: [4],
+    citationIds: [5],
     relatedProjectId: "deep-research-engine",
     keywords: ["a2a", "mcp", "kafka", "dlq", "protocol", "superagent", "deep research", "tool", "fastmcp", "postgres"],
   },

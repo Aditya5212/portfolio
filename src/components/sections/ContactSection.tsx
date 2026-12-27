@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 
@@ -39,6 +39,16 @@ export function ContactSection() {
                 {PROFILE.email}
               </a>
               <CopyEmailButton email={PROFILE.email} />
+              {PROFILE.resumeUrl ? (
+                <a
+                  href={PROFILE.resumeUrl}
+                  download
+                  className="inline-flex min-h-[36px] items-center gap-2 rounded-sm border border-accent/35 bg-accent-soft px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-accent transition-colors hover:bg-accent hover:text-accent-ink"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Download CV
+                </a>
+              ) : null}
             </div>
           </div>
 

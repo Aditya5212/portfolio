@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CitationPin } from "@/components/ui/CitationPin";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
@@ -122,6 +122,16 @@ export function HeroSection() {
               label="Copy email"
               className="min-h-[34px] border-transparent bg-transparent px-0 py-1.5 text-[11px] normal-case tracking-normal hover:border-transparent"
             />
+            {PROFILE.resumeUrl ? (
+              <a
+                href={PROFILE.resumeUrl}
+                download
+                className="inline-flex min-h-[34px] items-center gap-1 py-1.5 text-accent transition-opacity hover:opacity-80"
+              >
+                <Download className="h-3 w-3" />
+                Download CV
+              </a>
+            ) : null}
           </div>
         </motion.div>
       </div>

@@ -31,6 +31,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
   title: "Aditya Shankar Dange — Applied AI & Full-Stack Engineer",
   description:
     "Applied AI and Full-Stack Engineer building grounded document-intelligence platforms, hybrid RAG systems, and multi-agent architectures across UN IFAD and product teams.",
