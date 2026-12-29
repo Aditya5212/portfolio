@@ -30,14 +30,14 @@ const KONAMI = [
 type ActiveModal = "memo" | "eval" | "shortcuts" | null;
 
 const EVAL_LINES = [
-  { text: "$ pytest tests/ -q  # Base-Agent offline nod", muted: true },
-  { text: "collecting ... collected 194 items", muted: true },
-  { text: "✓ compiler::json_to_langgraph_8_nodes ......... PASSED", ok: true },
-  { text: "✓ retrieval::bm25_semantic_rrf_fusion ......... PASSED", ok: true },
-  { text: "✓ security::encrypted_credentials_boundary .... PASSED", ok: true },
-  { text: "✓ traceability::exact_quote_page_provenance ... PASSED", ok: true },
-  { text: "✓ checkpoints::postgres_worker_recovery ....... PASSED", ok: true },
-  { text: "194 passed in 1.42s  ·  hallucinations: 0  ·  coffee: needed", accent: true },
+  { text: "$ pytest tests/offline -q  # Base-Agent verified suites", muted: true },
+  { text: "collecting ... targeted analytics & workflow suites", muted: true },
+  { text: "✓ compiler::json_to_langgraph_10_nodes ........ PASSED", ok: true },
+  { text: "✓ collections::strict_hybrid_rag_isolation .... PASSED", ok: true },
+  { text: "✓ doc_batch::agentic_tools_59_cited_rows ...... PASSED", ok: true },
+  { text: "✓ copilot::hitl_clarification_and_undo ........ PASSED", ok: true },
+  { text: "✓ export::openpyxl_3_sheet_r2_cache ........... PASSED", ok: true },
+  { text: "22 backend + 28 Vitest passed · hallucinations: 0 · coffee: needed", accent: true },
 ];
 
 /**
@@ -183,9 +183,9 @@ export function EasterEggEngine() {
               <dt className="text-ink-muted">GROUNDING</dt>
               <dd className="text-right text-status-ok">STRICT</dd>
               <dt className="text-ink-muted">NODE_TYPES</dt>
-              <dd className="text-right text-ink">8 (LangGraph)</dd>
-              <dt className="text-ink-muted">OFFLINE_TESTS</dt>
-              <dd className="text-right text-ink">194 PASS</dd>
+              <dd className="text-right text-ink">10 (LangGraph)</dd>
+              <dt className="text-ink-muted">VERIFIED_TESTS</dt>
+              <dd className="text-right text-ink">22 + 28 PASS</dd>
               <dt className="text-ink-muted">CORPUS</dt>
               <dd className="text-right text-cite">4–5k docs</dd>
             </dl>
@@ -252,8 +252,8 @@ export function EasterEggEngine() {
                           <strong className="text-ink">
                             Obsessed with verification:
                           </strong>{" "}
-                          95% evaluator acceptance at UN IFAD &amp; 194 offline
-                          tests on Base-Agent.
+                          95% evaluator acceptance at UN IFAD &amp; verified
+                          offline + Vitest suites on Base-Agent.
                         </span>
                       </li>
                       <li className="flex gap-2.5">
@@ -312,8 +312,8 @@ export function EasterEggEngine() {
                       </motion.p>
                     ))}
                     <p className="mt-3 text-[10px] text-ink-muted">
-                      Note: Illustrative UI tribute to Base-Agent&apos;s real
-                      194-test offline suite (github.com/Aditya5212/Base-Agent).
+                      Note: Illustrative UI tribute to Base-Agent&apos;s verified
+                      backend + Vitest suites (github.com/Aditya5212/Base-Agent).
                     </p>
                   </div>
                 </div>

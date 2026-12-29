@@ -167,7 +167,7 @@ export function CommandPalette({
       secrets.push({
         id: "secret-eval",
         group: "Actions",
-        title: "Run offline evaluation suite (194 tests)",
+        title: "Run offline evaluation suite (Base-Agent)",
         subtitle: "Hidden exhibit · Base-Agent terminal tribute",
         icon: <Terminal className="h-3.5 w-3.5" />,
         onSelect: () => {

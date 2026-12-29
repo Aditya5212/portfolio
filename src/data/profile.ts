@@ -118,11 +118,11 @@ export const CITATIONS: Record<number, CitationNote> = {
   },
   4: {
     id: 4,
-    label: "Base-Agent Runtime",
+    label: "Base-Agent Platform",
     org: "Open Source",
     source: "github.com/Aditya5212/Base-Agent",
     detail:
-      "JSON-to-LangGraph compiler supporting 8 workflow node types, encrypted tool credentials, sandboxed Python/SQL/HTTP execution, PostgreSQL checkpointing, approval gates, and 194 offline tests.",
+      "Full-stack Agentic Workflow Builder with AI Workflow Creation (Copilot + HITL chips), Agentic Research (scoped Collections + parallel/doc_batch + tool-calling), and LLM Data Analytics (3-level Visual Schemas, Table/CSV/3-sheet .xlsx exports). Built on FastAPI, LangGraph (10 nodes), Next.js 16 + React Flow, PostgreSQL/pgvector, Taskiq, R2 (59 cited rows across SM1–SM3; 22 backend + 28 frontend tests).",
   },
   5: {
     id: 5,
@@ -228,26 +228,27 @@ verify: exact_quote_attribution`,
   },
   {
     id: "base-agent",
-    tabLabel: "Base-Agent Compiler",
-    title: "Declarative JSON-to-LangGraph Execution Engine",
-    orgTag: "Open Source · Python",
+    tabLabel: "Base-Agent Platform",
+    title: "Agentic Workflow Builder & AI Automation Platform",
+    orgTag: "Open Source · Full-Stack",
     summary:
-      "Compiles user-defined workflow specs into persistent, resumable LangGraph state machines with sandboxed tool execution and approval gates.",
+      "A visual platform for designing, running, and monitoring multi-step AI workflows—bringing AI-assisted creation, agentic research, and structured data analytics together in one workspace.",
     stages: [
       {
         id: "spec",
         index: "01",
-        label: "Declarative Spec",
-        shortRole: "8 node types",
-        tech: ["JSON Schema", "FastAPI", "Pydantic"],
+        label: "Visual Builder",
+        shortRole: "10 node types + AI",
+        tech: ["Next.js 16", "React Flow", "Draft 2020-12"],
         description:
-          "Workflows and dynamic agents are defined declaratively with typed inputs, routing conditions, runtime budgets, and encrypted tool credentials.",
+          "Authors any multi-step agent DAG visually in React Flow or via the left-side multi-session AI Builder Copilot (with auto-apply, undo stack, and inline HITL clarification chips), plus optional zero-JSON 3-level Visual Schema Builder for structured outputs.",
         decision:
-          "Declarative definitions make agent graphs versionable, inspectable, and safely configurable without shipping new code per workflow.",
+          "Lets teams design and iterate on agent workflows without hand-writing JSON while keeping strict bidirectional schema validation underneath.",
         artifactSnippet: `{
-  "workflow": "research-triage",
-  "budget": { "maxSteps": 20, "timeoutSec": 180 },
-  "nodes": ["agent", "tool", "router", "approval"]
+  "nodes": ["start","retrieve","chat","doc_batch",
+            "parallel","tool_call","conditional",
+            "human_approval","code","end"],
+  "copilot": { "hitlChips": true, "undo": true }
 }`,
       },
       {
@@ -255,61 +256,63 @@ verify: exact_quote_attribution`,
         index: "02",
         label: "Graph Compiler",
         shortRole: "JSON → LangGraph",
-        tech: ["LangGraph", "Python"],
+        tech: ["LangGraph", "FastAPI", "Python 3.12"],
         description:
-          "Translates JSON graphs into runnable LangGraph topologies supporting eight distinct node types, conditional edges, and bounded retry transitions.",
+          "Compiles validated DAG specs into LangGraph StateGraphs supporting parallel fan-out branches (conflict-safe reducers), iterative doc_batch loops (concurrency 1–5), and strict Draft 2020-12 JSON output extraction with auto-repair retry.",
         decision:
-          "Decouples authoring UX from orchestration runtime so workflows remain deterministic to validate before execution begins.",
+          "Separating declarative topology from execution lets every run validate connectivity, cycles, and node contracts before spending tokens.",
         artifactSnippet: `graph = compile_workflow(spec)
-# Node registry: 8 validated types
-# Validates edge reachability & cycles`,
+# 10 executable nodes (subgraph reserved)
+# parallel: continue_partial | fail_fast
+# doc_batch: full_text | focused_rag`,
+      },
+      {
+        id: "rag",
+        index: "03",
+        label: "Scoped Agentic RAG",
+        shortRole: "Collections + Tools",
+        tech: ["pgvector HNSW", "FTS + RRF", "LightRAG"],
+        description:
+          "Many-to-many Knowledge Collections (up to 500 docs) enforce strict collection_id isolation across Hybrid RAG and direct agentic chat tool-calling (hybrid_document_search, multi_query_search, read_document_chunks).",
+        decision:
+          "Attaching collections directly to LLM Chat lets agents explore documents iteratively—extracting 59 cited rows across SM1–SM3 vs 15 rows single-pass.",
+        artifactSnippet: `tools: [
+  "hybrid_document_search",
+  "multi_query_search",
+  "read_document_chunks"
+]
+scope: "strict collection_id (<= 500 docs)"`,
       },
       {
         id: "tools",
-        index: "03",
-        label: "Sandboxed Tools",
-        shortRole: "HTTP · Python · SQL",
-        tech: ["Sandboxed Python", "SQL", "HTTP"],
+        index: "04",
+        label: "Tools & HITL Gates",
+        shortRole: "Fernet · Interrupts",
+        tech: ["Fernet Crypto", "HTTP / SQL", "Approvals"],
         description:
-          "Executes configured HTTP requests, isolated Python scripts, and parameterized SQL queries using encrypted per-agent credentials resolved only at runtime.",
+          "Runs custom HTTP (idempotency-key safe retries), read-only parameterized SQL, and policy-checked child-process Python tools with Fernet secret encryption at rest—plus human_approval interrupts, pause, cancel, and resume.",
         decision:
-          "Never expose raw credentials to prompt context; inject decrypted secrets strictly inside the execution boundary.",
+          "Decrypted secrets never enter prompt context, and code nodes are documented honestly as trusted child-process execution rather than an OS sandbox.",
         artifactSnippet: `execute_tool(
-  kind="python_sandbox",
-  credentials="vault_ref://enc_key_09",
-  timeout=30
+  kind="api | code | database",
+  secrets="fernet_encrypted_at_rest",
+  controls=["pause", "approve", "resume"]
 )`,
       },
       {
-        id: "gate",
-        index: "04",
-        label: "Approval Gates",
-        shortRole: "Human-in-the-loop",
-        tech: ["Interrupts", "State Control"],
-        description:
-          "Supports pause, resume, cancellation, and explicit human approval gates before sensitive or high-impact tool calls proceed.",
-        decision:
-          "Production agent systems need operator control planes—not just autonomous loops that run blind.",
-        artifactSnippet: `{
-  "status": "AWAITING_APPROVAL",
-  "action": "sql_write_summary",
-  "controls": ["approve", "edit", "cancel"]
-}`,
-      },
-      {
-        id: "persist",
+        id: "export",
         index: "05",
-        label: "PG Checkpoint",
-        shortRole: "Tracing & recovery",
-        tech: ["PostgreSQL", "pgvector", "194 Tests"],
+        label: "Preview & Export",
+        shortRole: "Live DAG · .xlsx · PG",
+        tech: ["PostgreSQL", "Taskiq", "openpyxl", "R2"],
         description:
-          "Persists execution checkpoints, traces, and worker state to PostgreSQL so interrupted runs recover cleanly without losing prior steps.",
+          "Taskiq workers lease runs with heartbeats, stream redacted traces into an n8n-style live execution preview (WorkflowSnapshotGraph), and surface Table view, formula-safe CSV, and 3-sheet styled .xlsx exports cached in Cloudflare R2 for structured workflows.",
         decision:
-          "Backstopping agent state with a relational database enables full audit logs and deterministic offline testing (194 passing tests).",
-        artifactSnippet: `checkpoint_id: "chk_88f21a"
-state: "COMMITTED"
-recovery: "idempotent_resume"
-suite: "194 offline tests"`,
+          "Unifies live observability with built-in tabular exports—turning document-evaluation and research runs directly into shareable spreadsheets.",
+        artifactSnippet: `GET /api/v1/workflows/runs/{id}/export.xlsx
+sheets: ["Summary", "Extracted Data",
+         "Evidence Citations"]
+cache:  "workflow_exports/{user}/{run}/results.xlsx"`,
       },
     ],
   },
@@ -486,71 +489,77 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     id: "base-agent",
     index: "02",
     title: "Base-Agent",
-    subtitle: "Agent Builder & Dynamic Workflow Engine",
-    organization: "Open Source · Personal Project",
-    period: "2026 · In Development",
+    subtitle: "Agentic Workflow Builder · AI Workflow Creation · Research · LLM Data Analytics",
+    organization: "Open Source · Full-Stack Platform",
+    period: "2026 · Active",
     status: "Open Source",
     featured: true,
-    domain: "Agent Infrastructure · Workflow Compiler",
-    tags: ["Multi-Agent", "Open Source"],
+    domain: "Agentic Workflow Builder · Platform",
+    tags: ["Multi-Agent", "Full-Stack", "RAG / Retrieval", "Open Source"],
     summary:
-      "A persistent FastAPI + LangGraph orchestration backend for dynamic agent creation, encrypted tool credentials, sandboxed HTTP/Python/SQL execution, and declarative JSON-to-LangGraph workflows with human approval gates.",
+      "A full-stack agentic workflow builder that lets teams design, run, and monitor AI automations—combining visual orchestration, AI-assisted workflow creation, agentic research, and LLM data analytics in one workspace.",
     problem:
-      "Most agent frameworks excel at quick Python notebooks but break down when teams need dynamic workflow editing, encrypted per-tool secrets, pause/resume approvals, crash recovery, and hard runtime budgets.",
+      "Teams building real AI automation shouldn't stitch together separate tools for visual DAG authoring, AI-assisted workflow generation, multi-document agentic research, and structured LLM data analytics—nor sacrifice encrypted secrets, approvals, live execution visibility, or crash recovery.",
     approach: [
-      "Engineered a JSON-to-LangGraph compiler supporting eight distinct workflow node types, conditional routing, and runtime graph validation.",
-      "Built isolated tool execution pathways for HTTP APIs, sandboxed Python, and SQL queries backed by encrypted credential storage.",
-      "Implemented PostgreSQL checkpointing, full execution tracing, pause/resume/cancellation controls, runtime budgets, and worker recovery.",
-      "Backed orchestration invariants with 194 offline tests to catch compiler and state-transition regressions early.",
+      "Agentic Workflow Builder: JSON-to-LangGraph compiler with 10 executable node types (start, end, chat, retrieve, tool_call, conditional, human_approval, code, parallel, doc_batch), React Flow canvas, conflict-safe parallel reducers, worker leases/heartbeats, and 15 async Alembic migrations on PostgreSQL + pgvector.",
+      "AI Workflow Creation: Vertical multi-session AI Builder Copilot translating plain English directly onto the canvas with tenant-aware context (collections, schemas, tools), auto-apply change receipts, multi-step undo, and inline HITL clarification chips.",
+      "Agentic Research: Reusable Knowledge Collections (up to 500 docs) with strict collection_id isolation across Hybrid RAG (pgvector HNSW + FTS + RRF), LightRAG, parallel fan-out branches, iterative doc_batch loops, and direct LLM Chat RAG tool-calling (59 verbatim cited rows across 3 supervision reports).",
+      "LLM Data Analytics & Exports: Zero-JSON 3-level Visual Schema Builder (with Supporting evidence quote toggles & Draft 2020-12 sync), strict structured JSON extraction with auto-repair retry, smart Table view, formula-safe CSV, and styled 3-sheet openpyxl .xlsx exports cached in Cloudflare R2—plus Fernet-encrypted custom tools (HTTP, SQL, policy-checked child-process Python).",
     ],
     decisions: [
       {
-        title: "Declarative JSON Graphs Over Hardcoded Chains",
+        title: "Declarative Workflow Core, Pluggable Use Cases",
         rationale:
-          "Separates workflow authoring from runtime deployment so complex multi-step topologies can be validated, stored, and resumed safely.",
+          "Keeping the compiler, state reducers, tool registry, and approval controls domain-agnostic lets the same engine power internal copilots, API automations, and deep document-evaluation pipelines.",
       },
       {
-        title: "PostgreSQL Checkpointing First",
+        title: "Direct Agentic Collection Tool-Calling Over Rigid Retrieve Steps",
         rationale:
-          "Gives human-in-the-loop approvals and worker crash recovery durable transactional semantics without introducing unnecessary broker complexity.",
+          "Binding hybrid_document_search, multi_query_search, and read_document_chunks directly to ChatNode lets agents explore attached Knowledge Collections iteratively while enforcing strict tenant/collection isolation.",
+      },
+      {
+        title: "Visual Authoring With Strict Runtime Boundaries",
+        rationale:
+          "Non-developers author DAGs and 3-level schemas visually with bidirectional Draft 2020-12 sync; dedicated short-lived AsyncSessionLocal() per parallel branch keeps concurrency safe, and code nodes are scoped honestly as trusted child-process execution rather than an OS sandbox.",
       },
     ],
     outcomes: [
-      "Ships 8 composable workflow node types with human-in-the-loop approval gates and deterministic execution traces.",
-      "Verified locally with 194 offline automated tests.",
-      "Maintained publicly as an active open-source backend blueprint.",
+      "Delivered full UI 0–UI 7 visual workflow workspace (agents, playground, knowledge/collections, schemas, tools, workflows, live run monitor, admin).",
+      "Proven on a real evaluation use case across 3 supervision reports (SM1–SM3): 59 verbatim cited rows × 6 cols vs 15 rows from single-pass retrieve.",
+      "Verified across 22/22 targeted backend offline suites and 28/28 frontend Vitest tests with 0 typecheck/lint errors.",
     ],
     metrics: [
-      { label: "Node Types", value: "8" },
-      { label: "Test Suite", value: "194 offline" },
-      { label: "Persistence", value: "PostgreSQL" },
-      { label: "License", value: "Open Source" },
+      { label: "Node Types", value: "10" },
+      { label: "Cited Rows", value: "59 (4×)" },
+      { label: "Migrations", value: "15" },
+      { label: "Verified Tests", value: "22 + 28" },
     ],
     stack: [
-      "Python",
+      "Python 3.12",
       "FastAPI",
       "LangGraph",
+      "Next.js 16",
+      "React Flow",
       "PostgreSQL",
       "pgvector",
-      "Sandboxed Execution",
-      "Pytest",
+      "LightRAG",
+      "Taskiq",
+      "Cloudflare R2",
+      "openpyxl",
     ],
     repoUrl: "https://github.com/Aditya5212/Base-Agent",
     spec: {
-      title: "Workflow Runtime Contract",
+      title: "Platform Runtime Contract",
       language: "json",
       code: `{
   "engine": "Base-Agent",
-  "compiler": "json-to-langgraph",
-  "nodeTypes": 8,
-  "tools": ["http", "python_sandbox", "sql"],
-  "controls": {
-    "humanApproval": true,
-    "pauseResumeCancel": true,
-    "checkpointStore": "postgresql",
-    "workerRecovery": true
-  },
-  "offlineTests": 194
+  "workspace": "Next.js 16 + React Flow + AI Copilot",
+  "nodeTypes": 10,
+  "collections": { "maxDocs": 500, "strictIsolation": true },
+  "agenticChat": "59 cited rows across SM1–SM3 (~4x single-pass)",
+  "exports": ["Table View", "RFC 4180 CSV", "3-Sheet .xlsx (R2)"],
+  "migrations": 15,
+  "verifiedSuites": { "backendOffline": "22/22", "frontendVitest": "28/28" }
 }`,
     },
   },
@@ -818,7 +827,7 @@ export const CAPABILITY_PILLARS: CapabilityPillar[] = [
     points: [
       "Microsoft Entra ID authentication, server-side ownership checks, and encrypted tool credentials.",
       "Cloud deployments across Azure OpenAI, AWS (Bedrock, S3, EC2), Cloudflare R2, and Docker.",
-      "Retrieval diagnostics isolating recall, schema, and classification errors plus 194-test offline suites.",
+      "Retrieval diagnostics isolating recall, schema, and classification errors plus automated offline & Vitest suites.",
     ],
     anchorTools: ["Azure OpenAI", "AWS Bedrock", "Docker", "Entra ID", "Pytest"],
   },
@@ -1100,7 +1109,7 @@ export const GROUNDED_QA: GroundedQAEntry[] = [
     question: "Why compile JSON to LangGraph in Base-Agent?",
     category: "Agent Infra",
     answer:
-      "Hardcoding chains makes dynamic agent workflows fragile to edit and inspect. Compiling declarative JSON specs into LangGraph topologies across 8 validated node types lets operators configure encrypted tools, conditional routing, human approval gates, runtime budgets, and PostgreSQL checkpoint recovery—all backed by 194 offline tests.",
+      "Hardcoding chains makes dynamic agent workflows fragile to edit and inspect. Compiling declarative JSON specs into LangGraph topologies across 10 executable node types (including parallel fan-out and doc_batch) lets teams configure Fernet-encrypted tools, HITL approval gates, strict Draft 2020-12 extraction, Knowledge Collections, and styled multi-sheet Excel exports in one Next.js 16 + React Flow workspace.",
     citationIds: [4],
     relatedProjectId: "base-agent",
     keywords: ["base-agent", "langgraph", "json", "compiler", "checkpoint", "tests", "approval", "sandbox"],
