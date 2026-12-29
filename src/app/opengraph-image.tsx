@@ -93,7 +93,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>4,000–5,000 Docs · 95% Acceptance · 10,000+ Users</span>
-          <span>Rome, Italy ⇄ Pune, India</span>
+          <span>Rome, Italy · Pune, India</span>
         </div>
       </div>
     ),
