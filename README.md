@@ -127,7 +127,20 @@ Place your resume at `public/resume.pdf` and uncomment `resumeUrl: "/resume.pdf"
 
 ---
 
-### Option B — Deploy on Vercel
+### Option B — Deploy on Cloudflare (Workers Static Assets)
+
+This repo includes [wrangler.jsonc](wrangler.jsonc) configured to serve the static Next.js export (`./out`) directly from Cloudflare's edge—no OpenNext adapter or `pnpm-workspace.yaml` needed.
+
+1. Push the repository to GitHub.
+2. In Cloudflare (**Workers & Pages → Build configuration**), set:
+   - **Build command:** `NEXT_EXPORT=true pnpm run build`
+   - **Deploy command:** `npx wrangler deploy`
+   - **Root directory:** `/`
+3. Deploy. Your custom `§ 404` page, `/resume.pdf`, static favicon, and OpenGraph image are all served directly from `./out`.
+
+---
+
+### Option C — Deploy on Vercel
 
 1. Push the repository to GitHub.
 2. Import the repo in Vercel and deploy with default `pnpm` settings (no extra config required).

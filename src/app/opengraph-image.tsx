@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const dynamic = "force-static";
 export const alt = "Aditya Shankar Dange — Applied AI & Full-Stack Engineer";
 export const size = {
   width: 1200,

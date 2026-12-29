@@ -22,6 +22,8 @@ coverage
 !public/*.pdf
 README.md
 AGENTS.md
+wrangler.jsonc
+render.yaml
 
 # Misc
 npm-debug.log*
