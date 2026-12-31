@@ -641,58 +641,80 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     },
   },
   {
-    id: "docxter",
+    id: "simple-agent",
     index: "04",
-    title: "DocXter",
-    subtitle: "Agentic Document Intelligence at 10,000+ User Scale",
-    organization: "CloudRedux",
-    period: "Jan 2025 – Jun 2025",
-    status: "Production",
+    title: "Simple Agent",
+    subtitle: "ChatGPT-Style Chatbot & Document-RAG Template",
+    organization: "Independent Project",
+    period: "2026",
+    status: "Open Source",
     featured: true,
-    domain: "Full-Stack Product · Agentic RAG",
-    tags: ["RAG / Retrieval", "Full-Stack"],
+    domain: "Chatbot Template · Document RAG",
+    tags: ["RAG / Retrieval", "Full-Stack", "Multi-Agent", "Open Source"],
     summary:
-      "Owned major portions of the Next.js frontend and helped evolve document intelligence from static RAG and direct LLM calls into agent-directed, page-level retrieval for a platform serving 10,000+ users.",
+      "A production-ready, ChatGPT-style chatbot and document-RAG template featuring a clean monochrome workspace, streaming chat, side-by-side signed-URL PDF previews, clickable page citations, and approval-gated tool execution.",
     problem:
-      "Static top-k retrieval struggled on complex user documents where answers required navigating multiple sections, while rough loading and progress states hurt trust during multi-step AI responses.",
+      "Most document chatbots bury sources inside detached snippets, skip upload progress visibility, and let agents trigger destructive actions without approval—making answers slow to verify and risky to trust.",
     approach: [
-      "Built responsive Next.js user flows, document interaction views, streaming progress indicators, and workflow states in close collaboration with designers and backend engineers.",
-      "Contributed to migrating static RAG and direct LLM calls toward agentic RAG equipped with page-level retrieval and supporting metrics tools.",
-      "Resolved production UX/session reliability bugs and integrated Vercel AI SDK and Google ADK workflows.",
+      "3-Column Split Workspace: Built a ChatGPT-style Sidebar | Chat | Signed-URL PDF Viewer layout with drag-to-resize divider, #page=N&zoom=page-width rendering, page stepper/zoom, clickable citation chips, live 5-phase ingestion stepper, and an editable Working Memory Inspector.",
+      "Page-Aware Ingestion & RAG: Magic-byte MIME validation → Cloudflare R2 → BullMQ/Redis → LlamaParse → 1-page-per-chunk indexing in pgvector (text-embedding-3-small, 1536 dims) with session-scoped similaritySearchDocuments and direct readDocumentPages.",
+      "Streaming Agent & HITL Tools: Powered by Mastra 1.91 + AI SDK 6 + OpenAI gpt-6-luna with concurrent session title generation, SSRF-safe fetchWebPage, and approval-gated deleteDocument (Allow/Deny continuation cards).",
+      "Production Hardening: BullMQ deletion retry queue with DLQ, atomic Redis Lua rate limiting (per-scope, fail-open on Redis outage), Pino redacted logging with correlation IDs, NextAuth v5, and per-conversation token/cost tracking (/usage).",
     ],
     decisions: [
       {
-        title: "Agent-Directed Page-Level Retrieval",
+        title: "1-Page-Per-Chunk Indexing Over Fixed Token Windows",
         rationale:
-          "Lets the model actively inspect relevant pages instead of relying on a single static retrieval pass.",
+          "Storing pageNumber directly in pgvector metadata keeps every citation aligned to a real PDF page so clicking any chip jumps straight to #page=N side-by-side.",
       },
       {
-        title: "Transparent Progress States",
+        title: "Auth-Gated Pure Server Component Landing Page",
         rationale:
-          "Clear intermediate UI states reduce perceived latency and keep users confident while retrieval steps execute.",
+          "Unauthenticated visitors render / with zero chat JS bundle loaded, keeping initial load crisp while signed-in users jump straight to /chat/new.",
+      },
+      {
+        title: "Queue-Backed Deletions & Fail-Open Rate Limits",
+        rationale:
+          "A BullMQ deletion worker with DLQ cleans up pgvector, R2, and DB rows reliably, while atomic Redis Lua rate limits protect cost without taking the app down on Redis blips.",
       },
     ],
     outcomes: [
-      "Delivered core product experiences used by 10,000+ users.",
-      "Improved document exploration quality by moving from static RAG to agentic retrieval workflows.",
+      "End-to-end grounded citation loop from upload to exact clickable PDF page inside one monochrome workspace.",
+      "Full production operational hygiene: DLQ deletion retries, per-scope Lua rate limits, redacted Pino logs, and /usage cost tracking.",
+      "Clean warm-stone light/dark monochrome UI synced across landing and chat workspace.",
     ],
     metrics: [
-      { label: "User Reach", value: "10,000+" },
-      { label: "Frontend", value: "Next.js" },
-      { label: "Shift", value: "Static → Agentic" },
-      { label: "Status", value: "Production" },
+      { label: "Chunking", value: "1 Page / Chunk" },
+      { label: "Layout", value: "3-Col Split" },
+      { label: "Ingest", value: "5-Phase Live" },
+      { label: "Hardening", value: "HITL + DLQ" },
     ],
     stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Node.js",
-      "MongoDB",
-      "Vercel AI SDK",
-      "Google ADK",
-      "Agentic RAG",
+      "Next.js 16",
+      "Mastra",
+      "AI SDK 6",
+      "Prisma 7",
+      "pgvector",
+      "BullMQ",
+      "Redis",
+      "Cloudflare R2",
+      "LlamaParse",
+      "NextAuth v5",
     ],
-    liveUrl: "https://docxter.app",
+    spec: {
+      title: "Page-Aware RAG & Deletion Pipeline",
+      language: "text",
+      code: `[Upload] Magic-byte check → Cloudflare R2 → BullMQ/Redis
+   │
+   ▼  (5-phase live stepper: upload → parse → chunk → embed → index)
+[LlamaParse] → 1-page-per-chunk → pgvector (1536 dims, pageNumber index)
+   │
+   ▼
+[Mastra + AI SDK 6 · gpt-6-luna]
+   ├── similaritySearchDocuments / readDocumentPages → #page=N PDF Viewer
+   ├── fetchWebPage (SSRF-safe)
+   └── deleteDocument (HITL Allow/Deny) → BullMQ deletion queue + DLQ`,
+    },
   },
 ];
 
@@ -782,32 +804,20 @@ export const SECONDARY_WORK: SecondaryWorkItem[] = [
     ],
   },
   {
-    id: "simple-agent",
+    id: "docxter",
     index: "10",
-    title: "Simple Agent — Document RAG Workspace",
-    org: "Independent Project",
-    year: "2026",
-    status: "Open Source",
-    tags: ["RAG / Retrieval", "Full-Stack", "Multi-Agent", "Open Source"],
+    title: "DocXter — Agentic Document Intelligence",
+    org: "CloudRedux",
+    year: "2025",
+    status: "Production",
+    tags: ["RAG / Retrieval", "Full-Stack"],
     summary:
-      "A lean monochrome AI chat and document-RAG workspace pairing streaming chat with a side-by-side signed-URL PDF viewer, clickable page citations, and approval-gated tool execution.",
-    stack: [
-      "Next.js 16",
-      "Mastra",
-      "AI SDK 6",
-      "Prisma 7",
-      "pgvector",
-      "BullMQ",
-      "Redis",
-      "Cloudflare R2",
-      "LlamaParse",
-      "NextAuth v5",
-    ],
+      "Document-intelligence and knowledge-management platform serving 10,000+ users; built Next.js product workflows and helped migrate from static RAG to agentic page-level retrieval.",
+    stack: ["Next.js", "React", "TypeScript", "Node.js", "MongoDB", "Vercel AI SDK", "Google ADK"],
+    liveUrl: "https://docxter.app",
     details: [
-      "3-column split workspace (Sidebar | Chat | Signed-URL PDF Viewer) with drag-to-resize divider, #page=N jump links, clickable citation chips, live 5-phase ingestion stepper, and an editable Working Memory Inspector.",
-      "Page-aware ingestion pipeline: magic-byte MIME check → Cloudflare R2 → BullMQ/Redis → LlamaParse → 1-page-per-chunk indexing in pgvector (text-embedding-3-small, 1536 dims) with session-scoped similaritySearchDocuments and readDocumentPages.",
-      "Production hardening: HITL approval-gated deleteDocument (Allow/Deny continuation via AI SDK 6), SSRF-safe fetchWebPage, BullMQ deletion retry queue + DLQ, atomic Redis Lua rate limiting (fail-open), Pino redacted logging, and per-conversation token/cost tracking (/usage).",
-      "Auth-gated pure Server Component landing page (zero chat JS loaded when signed out) with warm-stone light/dark monochrome theming.",
+      "Developed and maintained major portions of the Next.js frontend: user flows, document interaction, progress indicators, and session reliability fixes.",
+      "Contributed to evolving static RAG and direct LLM calls into agent-driven, page-level retrieval with supporting metrics tools.",
     ],
   },
 ];
@@ -1160,7 +1170,16 @@ export const GROUNDED_QA: GroundedQAEntry[] = [
     answer:
       "At CloudRedux (serving 10,000+ users), we moved away from single-pass static RAG and direct LLM calls toward agent-directed, page-level retrieval with metrics tools—paired with clearer Next.js document interaction flows and streaming progress states so users trust multi-step responses.",
     citationIds: [3],
-    relatedProjectId: "docxter",
     keywords: ["docxter", "cloudredux", "users", "frontend", "nextjs", "static", "agentic"],
+  },
+  {
+    id: "simple-agent-citations",
+    question: "How does Simple Agent map citations straight to PDF pages?",
+    category: "Document RAG",
+    answer:
+      "Documents run through a 5-phase BullMQ/Redis pipeline using LlamaParse to index 1 page per chunk inside pgvector with pageNumber metadata. Clicking any citation chip opens the exact #page=N view in a side-by-side signed-URL PDF viewer, while destructive actions like deleteDocument pause behind HITL Allow/Deny cards.",
+    citationIds: [1],
+    relatedProjectId: "simple-agent",
+    keywords: ["simple agent", "mastra", "bullmq", "redis", "llamaparse", "pdf", "page", "citation", "prisma"],
   },
 ];

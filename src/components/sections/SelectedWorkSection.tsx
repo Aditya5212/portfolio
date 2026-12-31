@@ -286,6 +286,32 @@ export function SelectedWorkSection({
                                 ))}
                               </div>
                             </div>
+                            {(item.liveUrl || item.repoUrl) ? (
+                              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-accent">
+                                {item.repoUrl ? (
+                                  <a
+                                    href={item.repoUrl}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="inline-flex items-center gap-1 transition-opacity hover:opacity-80"
+                                  >
+                                    GitHub
+                                    <ArrowUpRight className="h-3 w-3" />
+                                  </a>
+                                ) : null}
+                                {item.liveUrl ? (
+                                  <a
+                                    href={item.liveUrl}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    className="inline-flex items-center gap-1 transition-opacity hover:opacity-80"
+                                  >
+                                    Live
+                                    <ArrowUpRight className="h-3 w-3" />
+                                  </a>
+                                ) : null}
+                              </div>
+                            ) : null}
                           </div>
                         </div>
                       </motion.div>
