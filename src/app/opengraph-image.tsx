@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
             </div>
             <span style={{ color: "#141413" }}>Aditya Shankar Dange</span>
           </div>
-          <span style={{ color: "#a65e2e" }}>Monograph · Vol. 2026</span>
+          <span style={{ color: "#a65e2e" }}>Monograph · Vol. 2027</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

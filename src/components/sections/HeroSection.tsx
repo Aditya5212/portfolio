@@ -38,7 +38,7 @@ export function HeroSection() {
         </div>
         <div className="hidden items-center gap-2 md:flex">
           <span>Monograph</span>
-          <span className="text-cite">Vol. 2026</span>
+          <span className="text-cite">Vol. 2027</span>
         </div>
       </motion.div>
 
