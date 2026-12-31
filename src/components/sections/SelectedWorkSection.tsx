@@ -54,7 +54,7 @@ export function SelectedWorkSection({
         title="Flagship"
         italicWord="case studies"
         description="End-to-end platforms, compilers, and retrieval engines shipped across UN evaluation workflows, startups, and open source. Open any dossier for SVG diagrams and trade-offs."
-        rightMeta="04 Flagship · 05 Archive"
+        rightMeta={`${String(FEATURED_PROJECTS.length).padStart(2, "0")} Flagship · ${String(SECONDARY_WORK.length).padStart(2, "0")} Archive`}
       />
 
       {/* Domain Filter Chips */}

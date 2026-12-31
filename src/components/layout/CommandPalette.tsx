@@ -77,7 +77,7 @@ export function CommandPalette({
       },
     }));
 
-    const secondary: CommandItem[] = SECONDARY_WORK.slice(0, 2).map((item) => ({
+    const secondary: CommandItem[] = SECONDARY_WORK.map((item) => ({
       id: `sec-${item.id}`,
       group: "Case Studies",
       title: item.title,

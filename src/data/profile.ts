@@ -781,6 +781,35 @@ export const SECONDARY_WORK: SecondaryWorkItem[] = [
       "Packaged FastAPI backend services into clean Docker containers ready for DevOps deployment.",
     ],
   },
+  {
+    id: "simple-agent",
+    index: "10",
+    title: "Simple Agent — Document RAG Workspace",
+    org: "Independent Project",
+    year: "2026",
+    status: "Open Source",
+    tags: ["RAG / Retrieval", "Full-Stack", "Multi-Agent", "Open Source"],
+    summary:
+      "A lean monochrome AI chat and document-RAG workspace pairing streaming chat with a side-by-side signed-URL PDF viewer, clickable page citations, and approval-gated tool execution.",
+    stack: [
+      "Next.js 16",
+      "Mastra",
+      "AI SDK 6",
+      "Prisma 7",
+      "pgvector",
+      "BullMQ",
+      "Redis",
+      "Cloudflare R2",
+      "LlamaParse",
+      "NextAuth v5",
+    ],
+    details: [
+      "3-column split workspace (Sidebar | Chat | Signed-URL PDF Viewer) with drag-to-resize divider, #page=N jump links, clickable citation chips, live 5-phase ingestion stepper, and an editable Working Memory Inspector.",
+      "Page-aware ingestion pipeline: magic-byte MIME check → Cloudflare R2 → BullMQ/Redis → LlamaParse → 1-page-per-chunk indexing in pgvector (text-embedding-3-small, 1536 dims) with session-scoped similaritySearchDocuments and readDocumentPages.",
+      "Production hardening: HITL approval-gated deleteDocument (Allow/Deny continuation via AI SDK 6), SSRF-safe fetchWebPage, BullMQ deletion retry queue + DLQ, atomic Redis Lua rate limiting (fail-open), Pino redacted logging, and per-conversation token/cost tracking (/usage).",
+      "Auth-gated pure Server Component landing page (zero chat JS loaded when signed out) with warm-stone light/dark monochrome theming.",
+    ],
+  },
 ];
 
 /**
